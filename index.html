@@ -871,6 +871,37 @@ body{font-family:var(--font);letter-spacing:-.005em;}
 #installCard .ic-x{flex:none;border:0;background:transparent;color:var(--ink-soft);font-size:18px;cursor:pointer;padding:4px 6px;}
 @keyframes icUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
 @media (min-width:1000px){ #installCard{left:auto;right:20px;bottom:20px;margin:0;width:420px;} }
+
+/* ---------- v26: line by line presenter ---------- */
+.line-stage{display:none;position:absolute;left:0;right:0;top:56px;bottom:130px;overflow:hidden;z-index:0;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 20%,#000 80%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 20%,#000 80%,transparent 100%);cursor:pointer;}
+.presenter.line-mode .line-stage{display:block;}
+.presenter.line-mode .presenter-page{display:none;}
+.line-stage{color:var(--pfg,#1A1A1A);}
+#listenPill{right:310px !important;}
+.line-list{position:absolute;left:0;right:0;top:0;padding:0 7%;text-align:center;transition:transform .6s cubic-bezier(.25,.8,.25,1);}
+.pl{font-family:var(--font);font-size:calc(var(--pfs,34px)*.82);font-weight:700;line-height:1.35;margin:0 auto 16px;max-width:860px;
+  opacity:0;transform:scale(.86);transition:opacity .5s,transform .5s;color:inherit;white-space:pre-wrap;}
+.pl.gap{margin-top:34px;}
+.pl.d4{opacity:.07;}
+.pl.d3{opacity:.14;}
+.pl.d2{opacity:.26;transform:scale(.9);}
+.pl.d1{opacity:.5;transform:scale(.95);}
+.pl.d0{opacity:1;transform:scale(1.14);}
+.presenter.line-mode .presenter-bg i{filter:blur(36px);}
+#presenterLineBtn{top:calc(16px + env(safe-area-inset-top,0px));right:256px;font-size:16px;}
+#presenterLineBtn.on{background:var(--burgundy);color:#fff;border-color:var(--burgundy);}
+#lineCtl{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:6;align-items:center;gap:8px;padding:6px 8px;border-radius:999px;background:rgba(255,255,255,.78);border:1px solid rgba(0,0,0,.12);box-shadow:0 6px 20px rgba(0,0,0,.14);backdrop-filter:blur(8px);}
+.presenter.line-mode #lineCtl{display:flex;}
+#lineCtl button{white-space:nowrap;border:0;background:rgba(0,0,0,.06);color:#1A1A1A;height:34px;min-width:34px;padding:0 12px;border-radius:999px;font:700 13px var(--font);cursor:pointer;}
+#lineCtl button.on{background:var(--burgundy);color:#fff;}
+#lineCtl .lc-sec{font:600 12px var(--font);min-width:34px;text-align:center;color:#444;}
+.presenter.pdark #lineCtl{background:rgba(20,20,30,.7);border-color:rgba(255,255,255,.2);}
+.presenter.pdark #lineCtl button{background:rgba(255,255,255,.14);color:#fff;}
+.presenter.pdark #lineCtl button.on{background:var(--gold);color:#3F0F23;}
+.presenter.pdark #lineCtl .lc-sec{color:#ddd;}
+.presenter.pdark #presenterLineBtn.on{background:var(--gold);color:#3F0F23;}
 </style>
 </head>
 <body>
@@ -1093,7 +1124,7 @@ body{font-family:var(--font);letter-spacing:-.005em;}
     <span>⬇️ Install app</span>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
-  <div class="drawer-foot">Prarthana Bhavan Songbook &middot; v25</div>
+  <div class="drawer-foot">Prarthana Bhavan Songbook &middot; v26</div>
 </div>
 
 
@@ -1103,6 +1134,7 @@ body{font-family:var(--font);letter-spacing:-.005em;}
   <div class="presenter-stage">
     <div class="presenter-navzone left" id="presenterPrevZone"></div>
     <div class="presenter-page" id="presenterPageText"></div>
+    <div class="line-stage" id="lineStage"><div class="line-list" id="lineList"></div></div>
     <div class="presenter-navzone right" id="presenterNextZone"></div>
   </div>
   <div class="presenter-float-btn" id="presenterExitBtn" title="Exit">
@@ -1113,7 +1145,9 @@ body{font-family:var(--font);letter-spacing:-.005em;}
   <div class="presenter-float-btn" id="presenterBgToggle" title="Moving background on or off">✦</div>
   <div class="presenter-float-btn" id="presenterThemeBtn" title="Colour theme">🎨</div>
   <div class="presenter-float-btn" id="presenterListenBtn" title="Listen and follow the singing">🎤</div>
+  <div class="presenter-float-btn" id="presenterLineBtn" title="Line by line view">&#8801;</div>
   <div id="listenPill"></div>
+  <div id="lineCtl"><button id="lcPrev" title="Previous line">&#8249;</button><button id="lcAuto">&#9654; Auto</button><button id="lcSlower" title="Slower">&minus;</button><span class="lc-sec" id="lcSec">4s</span><button id="lcFaster" title="Faster">+</button><button id="lcNext" title="Next line">&#8250;</button></div>
   <div class="presenter-themes" id="presenterThemes"></div>
   <div class="presenter-float-btn" id="presenterZoomMinus" title="Zoom out">A-</div>
   <div class="presenter-float-btn presenter-zoom-pct" id="presenterZoomPct" title="Reset to 100%">100%</div>
@@ -2996,29 +3030,26 @@ document.getElementById('chordsFindBtn').onclick = async ()=>{
       ? (s.translitTitle != null ? s.translitTitle : romanizeTitleCase(s.title, s.language))
       : s.title;
     const cparts = [{text: buildChordsPrompt({title:s.title, romanTitle, language:s.language||'', lyrics: roman.slice(0,600)})}];
-    // ask several Gemini models at once and keep the best chord sheet
-    const cmodels = await chordModels();
-    const results = await Promise.allSettled(cmodels.map(m=>geminiCall(cparts, {search:true, signal: chordsAbort.signal, only:[m]})));
-    let noWeb = false;
-    let best = null, answered = 0, firstErr = null, tried = cmodels.length;
-    results.forEach(r=>{
-      if(r.status!=='fulfilled'){ if(!firstErr) firstErr = r.reason; return; }
-      answered++;
-      const d = parseChordsReply(r.value.text); d.model = r.value.model;
-      d.score = d.found ? (_chordLines(d.chords)*2 + Math.min(d.chords.length/60, 10) + (d.sourceUrl?3:0) + (d.key?2:0)) : -1;
-      if(!best || d.score > best.score) best = d;
-    });
-    if(!answered){
-      // none of the chosen models could answer: fall back to the normal one-by-one list
+    // one model at a time: if a model is busy, or finds no chords, the next one is tried automatically
+    let noWeb = false, best = null, answered = 0, tried = [];
+    const onSt = t=>setChordsStatus(t);
+    for(let k=0; k<3 && !(best && best.found); k++){
       let g;
-      try{ g = await geminiCall(cparts, {search:true, signal: chordsAbort.signal}); }
+      try{ g = await geminiCall(cparts, {search:true, signal: chordsAbort.signal, skip: tried, onStatus: onSt}); }
       catch(e){
-        if(e.name==='AbortError' || !/limit/i.test(e.message||'')) throw e;
-        // web search quota is separate and often smaller: try again without it, from the model's own knowledge
-        setChordsStatus('Web search is at its limit. Trying without the web…');
-        g = await geminiCall(cparts, {signal: chordsAbort.signal}); noWeb = true;
+        if(e.name==='AbortError') throw e;
+        if(k===0 && /limit|busy/i.test(e.message||'')){
+          // web search quota is separate and often smaller: try again without it, from the model's own knowledge
+          setChordsStatus('Web search is at its limit. Trying without the web…');
+          g = await geminiCall(cparts, {signal: chordsAbort.signal, onStatus: onSt}); noWeb = true;
+        }else if(best){ break; }
+        else throw e;
       }
-      best = parseChordsReply(g.text); best.model = g.model; tried = 1;
+      answered++; tried.push(g.model);
+      const d = parseChordsReply(g.text); d.model = g.model;
+      if(!best || d.found) best = d;
+      if(noWeb) break;
+      if(!d.found) setChordsStatus(g.model + ' found no chords, trying another model…');
     }
     const data = best;
     if(!data.found){
@@ -3028,7 +3059,7 @@ document.getElementById('chordsFindBtn').onclick = async ()=>{
       document.getElementById('inpChordsSource').value = data.sourceUrl || '';
       if(data.key) document.getElementById('inpChordsKey').value = data.key;
       if(noWeb) setChordsStatus('Found, but WITHOUT web search (' + data.model + '). The web search limit was reached, so these chords come from Gemini’s own memory and may be wrong. Check them carefully.');
-      else setChordsStatus('Found (best of ' + answered + ' Gemini model' + (answered===1?'':'s') + (data.model ? ', ' + data.model : '') + '). This came from the web, so check it against the song before saving.' + (data.note ? ' ' + data.note : ''));
+      else setChordsStatus('Found (' + data.model + '). This came from the web, so check it against the song before saving.' + (data.note ? ' ' + data.note : ''));
     }
   }catch(e){
     setChordsStatus(e.name==='AbortError' ? 'Search took too long or was cancelled.' : ('Could not search: ' + e.message), true);
@@ -3489,46 +3520,64 @@ const CHORD_MODELS = ['gemini-flash-latest','gemini-3.6-flash','gemini-2.5-flash
 let geminiLastGood = '';
 
 // One call to Gemini. parts = [{text}|{inline_data}], opts = {search, json, signal}
+function _sleepAbortable(ms, signal){
+  return new Promise((res, rej)=>{
+    const t = setTimeout(res, ms);
+    if(signal) signal.addEventListener('abort', ()=>{ clearTimeout(t); const e=new Error('aborted'); e.name='AbortError'; rej(e); }, {once:true});
+  });
+}
+// Rotates through the Gemini models by itself: if one is busy, limited, retired or gives nothing,
+// it moves to the next one, and when every model is busy it waits a little and goes round again.
 async function geminiCall(parts, opts){
   opts = opts || {};
   if(!geminiKey) throw new Error('The Gemini key is not set yet.');
+  const say = t=>{ try{ opts.onStatus && opts.onStatus(t); }catch(e){} };
   const av = opts.only ? [] : await geminiModelList();
   let models = [geminiLastGood, geminiModel || GEMINI_DEFAULT_MODEL].concat(GEMINI_FALLBACK_MODELS, av).filter((m,i,a)=>m && a.indexOf(m)===i);
   if(av.length) models = models.filter(m=>/-latest$/.test(m) || av.includes(m) || m===geminiModel);   // drop retired models
-  const nowT = Date.now();
-  const fresh = models.filter(m=>!(geminiCooldown[m] > nowT));
-  if(fresh.length) models = fresh.concat(models.filter(m=>!fresh.includes(m)));   // limited ones go last, still tried if all are limited
+  if(opts.skip && opts.skip.length){ const left = models.filter(m=>!opts.skip.includes(m)); if(left.length) models = left; }
   if(opts.only && opts.only.length) models = opts.only.slice();
-  let limitHits = 0, limitMsg = '';
   const body = { contents:[{role:'user', parts}], generationConfig:{ temperature: opts.temperature!=null ? opts.temperature : 0.2 } };
   if(opts.json) body.generationConfig.responseMimeType = 'application/json';
   if(opts.search) body.tools = [{ google_search:{} }];
-  let lastErr = null;
-  for(const m of models){
-    let r, data;
-    try{
-      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent', {
-        method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':geminiKey}, body: JSON.stringify(body), signal: opts.signal
-      });
-      data = await r.json().catch(()=>({}));
-    }catch(e){
-      if(e.name==='AbortError') throw e;
-      lastErr = new Error('Could not reach Gemini. Check the internet connection.'); continue;
+  const rounds = opts.only ? 1 : 3;
+  let lastErr = null, limitMsg = '';
+  for(let round=0; round<rounds; round++){
+    let retryable = false;
+    // models that just hit their limit go to the back of the line for this round
+    const nowT = Date.now();
+    const order = round===0 ? models.filter(m=>!(geminiCooldown[m] > nowT)).concat(models.filter(m=>geminiCooldown[m] > nowT)) : models;
+    for(const m of order){
+      say('Asking ' + m + '…');
+      let r, data;
+      try{
+        r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent', {
+          method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':geminiKey}, body: JSON.stringify(body), signal: opts.signal
+        });
+        data = await r.json().catch(()=>({}));
+      }catch(e){
+        if(e.name==='AbortError') throw e;
+        lastErr = new Error('Could not reach Gemini. Check the internet connection.'); retryable = true; continue;
+      }
+      if(r.ok){
+        const cand = data.candidates && data.candidates[0];
+        const text = cand && cand.content && cand.content.parts ? cand.content.parts.map(x=>x.text||'').join('') : '';
+        if(!text.trim()){ lastErr = new Error('Gemini returned nothing. It may have blocked the picture or the request.'); say(m + ' gave nothing, trying the next one…'); continue; }
+        geminiLastGood = m; delete geminiCooldown[m];
+        return { text, model:m };
+      }
+      const msg = (data && data.error && data.error.message) || ('HTTP '+r.status);
+      if(r.status===400 && /API key/i.test(msg)) throw new Error('The Gemini key is not valid. Check it in Gemini settings.');
+      if(r.status===403) throw new Error('Gemini refused the request. The key may be locked to a different website, or the Generative Language API is not turned on for it.');
+      if(r.status===429){ geminiCooldown[m] = Date.now() + 60000; if(!limitMsg) limitMsg = String(msg).replace(/\s+/g,' ').slice(0,170); lastErr = new Error('Every Gemini model has reached its limit for now. Wait a minute and try again, or try a different key. Google says: ' + limitMsg); retryable = true; say(m + ' is at its limit, trying the next one…'); continue; }
+      if(r.status>=500){ lastErr = new Error('Gemini is busy. '+msg); retryable = true; say(m + ' is busy, trying the next one…'); continue; }
+      // 404, retired model, tool not supported on this model, or any other model specific error: try the next model
+      lastErr = new Error('Model '+m+' did not work. '+msg); say(m + ' did not work, trying the next one…');
     }
-    if(r.ok){
-      const cand = data.candidates && data.candidates[0];
-      const text = cand && cand.content && cand.content.parts ? cand.content.parts.map(x=>x.text||'').join('') : '';
-      if(!text.trim()) throw new Error('Gemini returned nothing. It may have blocked the picture or the request.');
-      geminiLastGood = m; delete geminiCooldown[m];
-      return { text, model:m };
-    }
-    const msg = (data && data.error && data.error.message) || ('HTTP '+r.status);
-    if(r.status===404 || (r.status===400 && /model|not found|not supported/i.test(msg) && !/API key/i.test(msg))){ lastErr = new Error('Model '+m+' is not available. '+msg); continue; }
-    if(r.status===400 && /API key/i.test(msg)) throw new Error('The Gemini key is not valid. Check it in Gemini settings.');
-    if(r.status===403) throw new Error('Gemini refused the request. The key may be locked to a different website, or the Generative Language API is not turned on for it.');
-    if(r.status===429){ limitHits++; geminiCooldown[m] = Date.now() + 60000; if(!limitMsg) limitMsg = String(msg).replace(/\s+/g,' ').slice(0,170); lastErr = new Error('Every Gemini model has reached its limit for now. Wait a minute and try again, or try a different key. Google says: ' + limitMsg); continue; }
-    if(r.status===503 || r.status===500 || r.status===502 || r.status===504){ lastErr = new Error('Gemini is busy. '+msg); continue; }
-    throw new Error('Gemini error: '+msg);
+    if(!retryable || round===rounds-1) break;
+    const wait = [4, 10][round] || 10;
+    say('Every Gemini model is busy. Trying again in ' + wait + ' seconds…');
+    await _sleepAbortable(wait*1000, opts.signal);
   }
   throw lastErr || new Error('Gemini did not answer.');
 }
@@ -4229,6 +4278,7 @@ function applyTheme(id, save){
   THEMES.forEach(x=>presenterOverlay.classList.remove('theme-'+x.id));
   presenterOverlay.classList.add('theme-'+t.id);
   presenterOverlay.classList.toggle('pdark', t.dark);
+  presenterOverlay.style.setProperty('--pfg', t.fg);
   document.querySelectorAll('.pth').forEach(el=>el.classList.toggle('on', el.dataset.id===t.id));
   if(save){ try{ localStorage.setItem('presenterTheme', t.id); }catch(e){} sendCastUpdate(); }
 }
@@ -4336,6 +4386,153 @@ regOverlay(dupOverlay, _closeDup);
 
 // ---------- startup ----------
 v24AfterRender();
+
+
+// ================= v26: line by line presenter =================
+let lineMode = false, lineIndex = 0, presLines = [], autoTimer = null, autoSec = 4;
+try{ lineMode = localStorage.getItem('presenterLineMode')==='1'; autoSec = Math.min(12, Math.max(1.5, parseFloat(localStorage.getItem('presenterAutoSec')) || 4)); }catch(e){}
+const lineStage = $('lineStage'), lineList = $('lineList');
+function buildLines(){
+  presLines = [];
+  presenterPages.forEach((pg, pi)=>{
+    let gap = pi>0;
+    pg.replace(/\r/g,'').split('\n').forEach(l=>{
+      if(!l.trim()){ gap = true; return; }
+      if(isChordLine(l)) return;
+      presLines.push({text:l.trim(), page:pi, gap, g: trigramsOf(l)});
+      gap = false;
+    });
+  });
+  lineIndex = Math.min(lineIndex, Math.max(0, presLines.length-1));
+  lineList.innerHTML = '';
+  presLines.forEach(L=>{ const d=document.createElement('div'); d.className='pl'+(L.gap?' gap':''); d.textContent=L.text; lineList.appendChild(d); });
+}
+function paintLines(){
+  [...lineList.children].forEach((el,i)=>{
+    const d = Math.min(4, Math.abs(i-lineIndex));
+    el.className = 'pl d'+d + (presLines[i] && presLines[i].gap ? ' gap' : '');
+  });
+  const el = lineList.children[lineIndex];
+  if(el){
+    const y = lineStage.clientHeight/2 - (el.offsetTop + el.offsetHeight/2);
+    lineList.style.transform = 'translateY('+y+'px)';
+  }
+}
+function setLine(i, fromPage){
+  if(!presLines.length) return;
+  lineIndex = Math.max(0, Math.min(presLines.length-1, i));
+  paintLines();
+  const pg = presLines[lineIndex].page;
+  if(!fromPage && pg !== presenterIndex){ presenterIndex = pg; showPresenterPage(); }
+}
+function stepLine(n){
+  if(lineIndex+n > presLines.length-1){ stopAuto(); return; }
+  setLine(lineIndex+n);
+}
+function setLineMode(on, save){
+  lineMode = !!on;
+  presenterOverlay.classList.toggle('line-mode', lineMode);
+  $('presenterLineBtn').classList.toggle('on', lineMode);
+  if(save){ try{ localStorage.setItem('presenterLineMode', lineMode?'1':'0'); }catch(e){} }
+  if(lineMode){
+    buildLines();
+    const first = presLines.findIndex(L=>L.page===presenterIndex);
+    setLine(first>=0 ? first : 0, true);
+  }else stopAuto();
+  presenterOverlay.style.setProperty('--pfs', presenterFontSize+'px');
+}
+// auto timer
+function startAuto(){
+  if(listening) stopListening();
+  stopAuto(true);
+  autoTimer = setInterval(()=>stepLine(1), autoSec*1000);
+  $('lcAuto').classList.add('on'); $('lcAuto').textContent = '⏸ Auto';
+}
+function stopAuto(quiet){
+  if(autoTimer){ clearInterval(autoTimer); autoTimer = null; }
+  $('lcAuto').classList.remove('on'); $('lcAuto').textContent = '▶ Auto';
+}
+function setAutoSec(v){
+  autoSec = Math.min(12, Math.max(1.5, Math.round(v*2)/2));
+  $('lcSec').textContent = autoSec+'s';
+  try{ localStorage.setItem('presenterAutoSec', String(autoSec)); }catch(e){}
+  if(autoTimer) startAuto();
+}
+$('lcSec').textContent = autoSec+'s';
+$('presenterLineBtn').onclick = ()=>setLineMode(!lineMode, true);
+$('lcAuto').onclick = ()=> autoTimer ? stopAuto() : startAuto();
+$('lcSlower').onclick = ()=>setAutoSec(autoSec+0.5);
+$('lcFaster').onclick = ()=>setAutoSec(autoSec-0.5);
+$('lcPrev').onclick = ()=>stepLine(-1);
+$('lcNext').onclick = ()=>stepLine(1);
+lineStage.onclick = ()=>stepLine(1);
+
+(function(){
+  // arrows, thumbnails, zoom and opening all follow line mode
+  const nx = presenterNext, pv = presenterPrev;
+  presenterNext = function(){ lineMode ? stepLine(1) : nx(); };
+  presenterPrev = function(){ lineMode ? stepLine(-1) : pv(); };
+  $('presenterNextZone').onclick = presenterNext;
+  $('presenterPrevZone').onclick = presenterPrev;
+  document.addEventListener('keydown', e=>{
+    if(!presenterOverlay.classList.contains('show') || !lineMode) return;
+    if(e.key==='ArrowDown' || e.key===' '){ e.preventDefault(); stepLine(1); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); stepLine(-1); }
+  });
+  const sp = showPresenterPage;
+  showPresenterPage = function(){
+    sp();
+    if(lineMode && presLines.length && presLines[lineIndex] && presLines[lineIndex].page !== presenterIndex){
+      const first = presLines.findIndex(L=>L.page===presenterIndex);
+      if(first>=0) setLine(first, true);
+    }
+  };
+  const op2 = openPresenter;
+  openPresenter = function(){
+    op2();
+    lineIndex = 0;
+    setLineMode(lineMode, false);
+  };
+  $('presentBtn').onclick = openPresenter;
+  const rb = $('rbPresent'); if(rb) rb.onclick = ()=>$('presentBtn').click();
+  const cp2 = _closePresenter;
+  _closePresenter = function(){ stopAuto(); cp2(); };
+  new MutationObserver(()=>{ presenterOverlay.style.setProperty('--pfs', presenterPageText.style.fontSize || '34px'); if(lineMode) setTimeout(paintLines,30); })
+    .observe(presenterPageText, {attributes:true, attributeFilter:['style']});
+  window.addEventListener('resize', ()=>{ if(lineMode) paintLines(); });
+})();
+
+// listening: follow line by line
+(function(){
+  const fh = followHeard;
+  followHeard = function(text){
+    if(!lineMode) return fh(text);
+    const hw = _nrm(text).split(' ').filter(Boolean);
+    const T = trigramsOf(hw.slice(-3).join(' '));   // the last few words say which line is being sung now
+    if(T.size < 6 || !presLines.length) return;
+    const sc = L=>{ let n=0; T.forEach(g=>{ if(L.g.has(g)) n++; }); return n/T.size; };
+    const cur = presLines[lineIndex];
+    // reaching the 3rd last word of this line: show the next line already
+    const cw = _nrm(cur.text).split(' ').filter(Boolean);
+    if(cw.length>=5 && lineIndex<presLines.length-1 && Date.now()-lastMove>700){
+      const A = trigramsOf(cw.slice(-5,-2).join(' ')), H = trigramsOf(hw.slice(-3).join(' '));
+      let n=0; H.forEach(g=>{ if(A.has(g)) n++; });
+      if(H.size>=4 && n/H.size>=0.6 && sc(cur)>=0.5){ lastMove=Date.now(); setLine(lineIndex+1); return; }
+    }
+    let best=-1, bs=0;
+    for(let j=Math.max(0,lineIndex-2); j<=Math.min(presLines.length-1,lineIndex+5); j++){
+      const s2 = sc(presLines[j]) - (j===lineIndex?0:0.0);
+      if(s2>bs+0.001 || (Math.abs(s2-bs)<=0.001 && best>=0 && Math.abs(j-lineIndex)<Math.abs(best-lineIndex))){ bs=s2; best=j; }
+    }
+    if(best<0 || best===lineIndex || bs<0.6) return;
+    if(sc(cur) >= bs-0.1) return;
+    if(Date.now()-lastMove<700) return;
+    lastMove = Date.now();
+    setLine(best);
+  };
+  const sl = startListening;
+  startListening = function(){ stopAuto(); sl(); };
+})();
 
 </script>
 </body>

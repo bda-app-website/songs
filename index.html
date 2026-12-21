@@ -471,6 +471,23 @@ body{
 .chords-setup input{width:100%;margin-top:8px;padding:9px 11px;border-radius:8px;border:1px solid var(--hairline);background:var(--input-bg);color:var(--ink);font:13px 'Inter',sans-serif;}
 
 
+/* ---------- v23: Gemini, photo lyrics, several Today's songs ---------- */
+.todays-song-title.multi{white-space:normal;display:flex;flex-direction:column;gap:3px;max-height:6.6em;overflow-y:auto;font-size:14px;}
+.todays-song-title .ts-item{cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.todays-song-title .ts-item b{color:var(--gold);font-family:'Inter',sans-serif;font-size:11px;margin-right:6px;}
+.photo-row{display:flex;gap:8px;flex-wrap:wrap;}
+.photo-row .btn{width:auto;padding:9px 14px;font-size:13px;}
+.photo-box{background:var(--cream-dim);border:1px dashed var(--hairline);border-radius:10px;padding:12px;margin-bottom:14px;}
+.photo-box label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px;}
+.pick-list{max-height:48vh;overflow-y:auto;border:1px solid var(--hairline);border-radius:10px;margin:10px 0;}
+.pick-row{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--hairline);cursor:pointer;}
+.pick-row:last-child{border-bottom:0;}
+.pick-row.on{background:rgba(198,161,91,.18);}
+.pick-row input{width:18px;height:18px;flex:none;}
+.pick-row .pn{color:var(--ink-soft);font-size:12px;min-width:30px;}
+.pick-row .pt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pick-row .po{flex:none;background:var(--burgundy);color:#fff;border-radius:999px;font-size:11px;font-weight:700;min-width:20px;height:20px;display:grid;place-items:center;}
+.pick-count{font-size:12.5px;color:var(--ink-soft);}
 /* ---------- v22: admin dot, PIN box, desktop layout, presenter glow ---------- */
 .brand-logo{position:relative;display:inline-block;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;cursor:default;}
 .brand-logo img{display:block;pointer-events:none;-webkit-user-drag:none;}
@@ -491,7 +508,6 @@ body{
 @keyframes pbB{from{transform:translate3d(0,0,0) scale(1.1)}to{transform:translate3d(-20vmax,10vmax,0) scale(0.92)}}
 @keyframes pbC{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(16vmax,-14vmax,0) scale(1.15)}}
 .presenter.plain .presenter-bg i{display:none;}
-.presenter.plain .presenter-bg{background:#FFFFFF;}
 @media (prefers-reduced-motion:reduce){.presenter-bg i{animation:none;}}
 .presenter-page{text-shadow:0 0 22px rgba(255,255,255,0.85);}
 #presenterBgToggle{top:calc(16px + env(safe-area-inset-top, 0px));right:112px;font-size:14px;}
@@ -500,8 +516,8 @@ body{
 @media (max-width:999px){ .detail.show ~ .fab{display:none !important;} }
 
 @media (min-width:1000px){
-  #app{max-width:none;width:calc(100% - 250px);margin:0 0 0 250px;flex-direction:row;position:relative;}
-  #listView{flex:none;width:390px;border-right:1px solid var(--hairline);display:flex !important;}
+  #app{max-width:none;width:100%;margin:56px 0 0 0;height:calc(100vh - 56px);height:calc(100dvh - 56px);flex-direction:row;position:relative;}
+  #listView{flex:none;width:410px;border-right:1px solid var(--hairline);display:flex !important;}
   .drawer{transform:none !important;box-shadow:none;width:250px;max-width:250px;z-index:5;border-right:1px solid var(--hairline);transition:none;}
   .drawer-backdrop{display:none !important;}
   .drawer-close,#hamburgerBtn{display:none !important;}
@@ -517,7 +533,7 @@ body{
   .detail-title{font-size:34px;}
   #presentBtn{width:auto;padding:0 14px;gap:8px;font-family:'Inter',sans-serif;font-weight:600;font-size:13px;}
   #presentBtn::after{content:"Present";}
-  .fab{left:calc(250px + 390px - 76px);transform:none;}
+  .fab{left:calc(410px - 76px);bottom:26px;transform:none;}
   .overlay{align-items:center;}
   .modal{border-radius:18px;max-height:88vh;}
   .status-note{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--burgundy);color:var(--gold-light);padding:8px 16px;border-radius:999px;z-index:300;font-size:13px;}
@@ -593,9 +609,184 @@ body{
 .presenter.thumbs-on .presenter-zoom-pct{bottom:calc(94px + env(safe-area-inset-bottom, 0px));}
 .presenter.thumbs-on #presenterZoomPlus{bottom:calc(94px + env(safe-area-inset-bottom, 0px));}
 .presenter.thumbs-on .presenter-indicator{bottom:calc(102px + env(safe-area-inset-bottom, 0px));}
+
+/* ---------- v24: bottom tabs, search, desktop top bar, themes, listening, duplicates ---------- */
+.adm{display:none !important;}
+body.admin-on .adm{display:flex !important;}
+body.admin-on button.adm.tb-btn{display:inline-flex !important;}
+
+.search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);color:var(--gold-light);display:none;align-items:center;justify-content:center;font-size:11px;cursor:pointer;}
+.search-clear.show{display:flex;}
+.frozen-top-row .searchwrap input{padding-right:38px;}
+
+#bottomBar{display:none;}
+#topBar{display:none;}
+.cat-chips{display:none;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:thin;}
+.cat-chip{flex:none;border:1px solid rgba(230,205,154,.4);background:transparent;color:var(--gold-light);border-radius:999px;padding:5px 12px;font:600 12px 'Inter',sans-serif;cursor:pointer;white-space:nowrap;}
+.cat-chip small{opacity:.7;margin-left:4px;font-weight:500;}
+.cat-chip.on{background:var(--gold);color:var(--burgundy-dark);border-color:var(--gold);}
+
+#readBar{display:none;}
+
+.more-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
+.more-item{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:14px 6px;border-radius:12px;border:1px solid var(--hairline);background:var(--input-bg);color:var(--ink);font:600 12px 'Inter',sans-serif;cursor:pointer;text-align:center;min-height:78px;}
+.more-item span{font-size:22px;line-height:1;}
+.more-item:active{background:var(--cream-dim);}
+
+.batch-tabs{display:flex;gap:8px;margin-bottom:12px;}
+.batch-tabs button{flex:1;padding:9px;border-radius:9px;border:1px solid var(--hairline);background:transparent;color:var(--ink);font:600 13px 'Inter',sans-serif;cursor:pointer;}
+.batch-tabs button.on{background:var(--burgundy);color:var(--gold-light);border-color:var(--burgundy);}
+.batch-hint{font-size:12.5px;color:var(--ink-soft);margin:0 0 10px;line-height:1.45;}
+.batch-chk{display:flex;align-items:center;gap:8px;font-size:13px;margin:6px 0 12px;}
+.batch-chk input{width:18px;height:18px;}
+.batch-log{max-height:260px;overflow-y:auto;border:1px solid var(--hairline);border-radius:10px;margin:10px 0;font-size:13px;display:none;}
+.batch-log div{padding:7px 10px;border-bottom:1px solid var(--hairline);}
+.batch-log div:last-child{border-bottom:0;}
+.batch-log .bad{color:var(--danger);}
+#bText{width:100%;min-height:200px;padding:10px 12px;border-radius:8px;border:1px solid var(--hairline);font:13.5px/1.5 'Inter',sans-serif;background:var(--input-bg);color:var(--ink);}
+
+.dup-cols{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px;}
+.dup-card{border:1px solid var(--hairline);border-radius:10px;padding:10px 12px;background:var(--input-bg);min-width:0;}
+.dup-card h4{margin:0 0 4px;font:700 11px 'Inter',sans-serif;text-transform:uppercase;letter-spacing:.5px;color:var(--ink-soft);}
+.dup-card b{display:block;font-family:'Fraunces',serif;font-size:15px;color:var(--burgundy);margin-bottom:4px;overflow-wrap:anywhere;}
+.dup-card pre{margin:0;white-space:pre-wrap;font:12px/1.4 'Inter',sans-serif;color:var(--ink-soft);max-height:92px;overflow:hidden;}
+.dup-actions{display:flex;flex-direction:column;gap:8px;}
+.fd-pair{border:1px solid var(--hairline);border-radius:12px;padding:10px;margin-bottom:12px;}
+.fd-pair .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.fd-pair .row .btn{flex:1;min-width:110px;font-size:12.5px;padding:9px 6px;}
+.fd-tags{font-size:11px;color:var(--ink-soft);margin-bottom:4px;}
+
+/* presenter themes */
+.presenter-bg s,.presenter-bg b{display:none;position:absolute;pointer-events:none;}
+.presenter-themes{position:absolute;top:calc(64px + env(safe-area-inset-top,0px));right:16px;z-index:7;display:none;gap:8px;flex-wrap:wrap;max-width:min(92vw,360px);justify-content:flex-end;row-gap:26px;padding:10px;border-radius:14px;background:rgba(255,255,255,.88);border:1px solid rgba(0,0,0,.12);box-shadow:0 8px 24px rgba(0,0,0,.18);}
+.presenter-themes.show{display:flex;}
+.pth{width:46px;height:46px;border-radius:12px;border:2px solid rgba(0,0,0,.15);cursor:pointer;position:relative;}
+.pth.on{border-color:var(--burgundy);box-shadow:0 0 0 2px var(--gold);}
+.pth em{position:absolute;left:0;right:0;bottom:-15px;font:600 9px 'Inter',sans-serif;font-style:normal;text-align:center;color:#444;white-space:nowrap;}
+.presenter-themes{padding-bottom:24px;}
+#presenterThemeBtn{top:calc(16px + env(safe-area-inset-top,0px));right:160px;font-size:15px;}
+#presenterListenBtn{top:calc(16px + env(safe-area-inset-top,0px));right:208px;font-size:15px;}
+#presenterListenBtn.on{background:#C62828;color:#fff;border-color:#C62828;animation:lsPulse 1.4s ease-in-out infinite;}
+@keyframes lsPulse{0%,100%{box-shadow:0 0 0 0 rgba(198,40,40,.5)}50%{box-shadow:0 0 0 10px rgba(198,40,40,0)}}
+#listenPill{position:absolute;top:calc(20px + env(safe-area-inset-top,0px));left:64px;right:260px;z-index:5;font:12px 'Inter',sans-serif;color:rgba(0,0,0,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:none;}
+#listenPill.show{display:block;}
+
+.presenter.plain .presenter-bg b,.presenter.plain .presenter-bg s{display:none !important;}
+
+/* Sunrise */
+.presenter.theme-sunrise .presenter-bg{background:linear-gradient(180deg,#FFF6E8 0%,#FFE0BF 55%,#FFC9A8 100%);}
+.presenter.theme-sunrise .presenter-bg i:nth-child(1){background:radial-gradient(circle,rgba(255,170,90,.6) 0%,rgba(255,170,90,0) 68%);}
+.presenter.theme-sunrise .presenter-bg i:nth-child(2){background:radial-gradient(circle,rgba(255,120,120,.42) 0%,rgba(255,120,120,0) 68%);}
+.presenter.theme-sunrise .presenter-bg i:nth-child(3){background:radial-gradient(circle,rgba(255,214,120,.65) 0%,rgba(255,214,120,0) 68%);}
+.presenter.theme-sunrise .presenter-page{color:#4A2410;text-shadow:0 0 22px rgba(255,255,255,.7);}
+/* Ocean */
+.presenter.theme-ocean .presenter-bg{background:linear-gradient(180deg,#EAF8FD 0%,#C4E8F5 55%,#8FCDE6 100%);}
+.presenter.theme-ocean .presenter-bg i:nth-child(1){background:radial-gradient(circle,rgba(120,200,235,.55) 0%,rgba(120,200,235,0) 68%);}
+.presenter.theme-ocean .presenter-bg i:nth-child(2){background:radial-gradient(circle,rgba(90,170,220,.4) 0%,rgba(90,170,220,0) 68%);}
+.presenter.theme-ocean .presenter-bg i:nth-child(3){background:radial-gradient(circle,rgba(150,225,235,.5) 0%,rgba(150,225,235,0) 68%);}
+.presenter.theme-ocean .presenter-bg s{display:block;width:180vmax;height:180vmax;left:50%;margin-left:-90vmax;border-radius:43%;animation:pWave 26s linear infinite;}
+.presenter.theme-ocean .presenter-bg s:nth-of-type(1){top:70vh;background:rgba(255,255,255,.30);}
+.presenter.theme-ocean .presenter-bg s:nth-of-type(2){top:76vh;background:rgba(70,150,210,.22);animation-duration:34s;animation-direction:reverse;}
+.presenter.theme-ocean .presenter-bg s:nth-of-type(3){top:82vh;background:rgba(255,255,255,.22);animation-duration:42s;}
+.presenter.theme-ocean .presenter-page{color:#0B3550;text-shadow:0 0 20px rgba(255,255,255,.7);}
+@keyframes pWave{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+/* Forest */
+.presenter.theme-forest .presenter-bg{background:linear-gradient(180deg,#F4FAEC 0%,#DDEFCB 60%,#C3E0AB 100%);}
+.presenter.theme-forest .presenter-bg i:nth-child(1){background:radial-gradient(circle,rgba(150,205,110,.5) 0%,rgba(150,205,110,0) 68%);}
+.presenter.theme-forest .presenter-bg i:nth-child(2){background:radial-gradient(circle,rgba(210,230,120,.45) 0%,rgba(210,230,120,0) 68%);}
+.presenter.theme-forest .presenter-bg i:nth-child(3){background:radial-gradient(circle,rgba(110,180,130,.4) 0%,rgba(110,180,130,0) 68%);}
+.presenter.theme-forest .presenter-bg b{display:block;width:7px;height:7px;border-radius:50%;background:rgba(255,236,130,.95);box-shadow:0 0 12px 5px rgba(255,236,130,.7);left:calc(var(--x)*1%);top:calc(var(--y)*1%);animation:pFloat 9s ease-in-out infinite;}
+.presenter.theme-forest .presenter-page{color:#1F3A1F;text-shadow:0 0 20px rgba(255,255,255,.7);}
+@keyframes pFloat{0%,100%{transform:translate(0,0);opacity:.15}30%{opacity:1}50%{transform:translate(26px,-34px);opacity:.9}75%{opacity:.4}}
+/* Royal Night */
+.presenter.theme-night .presenter-bg{background:linear-gradient(160deg,#0A0E2E 0%,#1A1450 55%,#2D1B63 100%);}
+.presenter.theme-night .presenter-bg i:nth-child(1){background:radial-gradient(circle,rgba(110,90,230,.45) 0%,rgba(110,90,230,0) 68%);}
+.presenter.theme-night .presenter-bg i:nth-child(2){background:radial-gradient(circle,rgba(200,120,230,.30) 0%,rgba(200,120,230,0) 68%);}
+.presenter.theme-night .presenter-bg i:nth-child(3){background:radial-gradient(circle,rgba(70,120,230,.32) 0%,rgba(70,120,230,0) 68%);}
+.presenter.theme-night .presenter-bg b{display:block;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.8);left:calc(var(--x)*1%);top:calc(var(--y)*1%);animation:pTwinkle 4s ease-in-out infinite;}
+.presenter.theme-night .presenter-bg b:nth-child(3n){width:4px;height:4px;background:#FFE7A8;box-shadow:0 0 10px 3px rgba(255,231,168,.8);}
+@keyframes pTwinkle{0%,100%{opacity:.15;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+/* Ember */
+.presenter.theme-ember .presenter-bg{background:linear-gradient(0deg,#4A0F14 0%,#2A0A10 70%,#1A060C 100%);}
+.presenter.theme-ember .presenter-bg i:nth-child(1){background:radial-gradient(circle,rgba(255,110,40,.42) 0%,rgba(255,110,40,0) 68%);}
+.presenter.theme-ember .presenter-bg i:nth-child(2){background:radial-gradient(circle,rgba(220,50,50,.35) 0%,rgba(220,50,50,0) 68%);}
+.presenter.theme-ember .presenter-bg i:nth-child(3){background:radial-gradient(circle,rgba(255,170,60,.35) 0%,rgba(255,170,60,0) 68%);}
+.presenter.theme-ember .presenter-bg b{display:block;width:5px;height:5px;border-radius:50%;background:#FFB347;box-shadow:0 0 10px 3px rgba(255,140,40,.8);left:calc(var(--x)*1%);bottom:-4vh;animation:pRise 9s linear infinite;}
+@keyframes pRise{0%{transform:translate(0,0) scale(1);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx,20px),-108vh) scale(.3);opacity:0}}
+/* Plain light / dark */
+.presenter.theme-light .presenter-bg{background:#FFFFFF;}
+.presenter.theme-light .presenter-bg i{display:none;}
+.presenter.theme-light .presenter-page{text-shadow:none;}
+.presenter.theme-dark .presenter-bg{background:#0B0B0F;}
+.presenter.theme-dark .presenter-bg i{display:none;}
+
+.presenter.pdark .presenter-page{color:#FFF6EA;text-shadow:0 0 18px rgba(0,0,0,.55);}
+.presenter.pdark .presenter-float-btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.32);color:#fff;}
+.presenter.pdark .presenter-indicator{color:rgba(255,255,255,.6);}
+.presenter.pdark .presenter-thumbs{background:rgba(255,255,255,.07);border-top-color:rgba(255,255,255,.2);}
+.presenter.pdark .presenter-thumb{background:#1D1B2B;color:#E2DEEA;border-color:rgba(255,255,255,.2);}
+.presenter.pdark .presenter-thumb.active{background:#34304A;border-color:var(--gold);}
+.presenter.pdark #listenPill{color:rgba(255,255,255,.7);}
+@media (prefers-reduced-motion:reduce){.presenter-bg b,.presenter-bg s{animation:none !important;}}
+
+/* ---------- phone layout ---------- */
+@media (max-width:999px){
+  #bottomBar{display:flex;flex:none;background:var(--burgundy-dark);border-top:2px solid var(--gold);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));position:relative;z-index:6;}
+  #bottomBar button{flex:1;background:none;border:0;color:rgba(228,205,154,.7);font:600 10.5px 'Inter',sans-serif;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0;cursor:pointer;position:relative;}
+  #bottomBar button svg{width:22px;height:22px;}
+  #bottomBar button.on{color:var(--gold-light);}
+  #bottomBar button.on::before{content:"";position:absolute;top:-8px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--gold);}
+  .fab{bottom:calc(88px + env(safe-area-inset-bottom,0px)) !important;}
+  .scroll-top-btn{bottom:calc(88px + env(safe-area-inset-bottom,0px)) !important;}
+  .frozen-top-row .searchwrap input{padding:13px 38px 13px 42px;font-size:15.5px;border-radius:13px;background:rgba(255,255,255,.12);}
+  .frozen-top-row .searchwrap svg{left:13px;width:17px;height:17px;}
+  .detail-header .font-controls,#presentBtn,#detailFavBtn,.detail-nav-btn{display:none !important;}
+  #readBar{display:flex;flex:none;align-items:center;justify-content:space-between;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:var(--burgundy-dark);border-top:2px solid var(--gold);}
+  #readBar button{flex:1;height:42px;border-radius:11px;border:1px solid rgba(230,205,154,.35);background:rgba(255,255,255,.07);color:var(--gold-light);font:700 14px 'Inter',sans-serif;display:flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;}
+  #readBar button svg{width:18px;height:18px;}
+  #readBar button.on{background:var(--gold);color:var(--burgundy-dark);}
+  #readBar button:disabled{opacity:.35;}
+  #readBar #rbPresent{flex:1.5;background:var(--gold);color:var(--burgundy-dark);border-color:var(--gold);}
+}
+
+/* ---------- desktop: two columns + slim top bar ---------- */
+@media (min-width:1000px){
+  #topBar{display:flex;position:fixed;top:0;left:0;right:0;height:56px;z-index:60;align-items:center;gap:8px;padding:0 18px;background:linear-gradient(160deg,var(--burgundy) 0%,var(--burgundy-dark) 100%);border-bottom:3px solid var(--gold);}
+  .tb-brand{display:flex;align-items:center;gap:10px;cursor:pointer;position:relative;user-select:none;}
+  .tb-brand img{height:34px;width:auto;border-radius:6px;}
+  .tb-brand div{display:none;}
+  .tb-brand img{height:38px;}
+  .tb-brand b{display:block;font-family:'Fraunces',serif;color:var(--gold-light);font-size:16px;line-height:1.1;}
+  .tb-brand small{color:rgba(228,205,154,.7);font:600 10.5px 'Inter',sans-serif;letter-spacing:.8px;text-transform:uppercase;}
+  .tb-dot{display:none;position:absolute;left:-6px;top:-2px;width:8px;height:8px;border-radius:50%;background:#5BD38A;}
+  body.admin-on .tb-dot{display:block;}
+  .tb-spacer{flex:1;}
+  .tb-btn{height:34px;padding:0 13px;border-radius:9px;border:1px solid rgba(230,205,154,.35);background:rgba(255,255,255,.07);color:var(--gold-light);font:600 12.5px 'Inter',sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;}
+  .tb-btn:hover{background:rgba(255,255,255,.16);}
+  .tb-btn.on{background:var(--gold);color:var(--burgundy-dark);border-color:var(--gold);}
+  .tb-btn.adm{background:var(--gold);color:var(--burgundy-dark);border-color:var(--gold);}
+  .header-collapsible{display:none !important;}
+  .cat-chips{display:flex;}
+  #bottomBar{display:none !important;}
+  .drawer,.drawer-backdrop{display:none !important;}
+  .more-grid{grid-template-columns:repeat(4,1fr);}
+  .dup-actions{flex-direction:row;}
+  .dup-actions .btn{flex:1;}
+}
 </style>
 </head>
 <body>
+<div id="topBar">
+  <div class="tb-brand" id="tbLogo"><span class="tb-dot"></span><img id="tbLogoImg" alt=""><div><b>Prarthana Bhavan</b><small>Songbook</small></div></div>
+  <div class="tb-spacer"></div>
+  <button class="tb-btn" id="tbVideos">&#127916; Videos</button>
+  <button class="tb-btn" id="tbLetters">&#128292; Letters</button>
+  <button class="tb-btn" id="tbFav">&#9733; Favourites</button>
+  <button class="tb-btn" id="tbRoman" title="Show list in romanized text">Aa</button>
+  <button class="tb-btn" id="tbDark" title="Dark mode">&#127769;</button>
+  <button class="tb-btn adm" id="tbAdd">&#65291; Add song</button>
+  <button class="tb-btn" id="tbMore">&#8943; More</button>
+</div>
 <div id="app">
 
   <!-- LIST VIEW -->
@@ -624,7 +815,7 @@ body{
       <div class="todays-song-banner" id="todaysSongBanner" style="display:none;">
         <span class="todays-song-icon">🎵</span>
         <div class="todays-song-text">
-          <span class="todays-song-label">Today's song</span>
+          <span class="todays-song-label" id="todaysSongLabel">Today's song</span>
           <span class="todays-song-title" id="todaysSongTitle"></span>
         </div>
         <span class="todays-song-x" id="todaysSongClearBtn" title="Clear">✕</span>
@@ -635,11 +826,12 @@ body{
         </div>
         <div class="searchwrap">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="searchInput" placeholder="Search songs...">
+          <input type="text" id="searchInput" placeholder="Search songs..." autocomplete="off" enterkeyhint="search"><span class="search-clear" id="searchClear">&#10005;</span>
         </div>
       </div>
 
       <div class="tabs" id="tabsRow"></div>
+      <div class="cat-chips" id="catChips"></div>
       <div class="letter-filter-chip" id="letterFilterChip" style="display:none;">
         <span id="letterFilterChipText"></span>
         <span class="letter-filter-chip-x" id="letterFilterClearBtn">✕</span>
@@ -650,6 +842,13 @@ body{
 
     <div class="scroll-top-btn" id="scrollTopBtn" title="Scroll to top">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </div>
+    <div id="bottomBar">
+      <button id="tabSongs" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Songs</button>
+      <button id="tabSearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
+      <button id="tabBrowse"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Browse</button>
+      <button id="tabFav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7-5.4-4.7 7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg>Favourites</button>
+      <button id="tabMore"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>More</button>
     </div>
   </div>
 
@@ -709,10 +908,18 @@ body{
       </div>
     </div>
     <div class="detail-actions" id="detailActions" style="display:none;">
-      <button class="btn" id="todaysSongBtn">📌 Set as Today's Song</button>
+      <button class="btn" id="todaysSongBtn">📌 Add to Today's Songs</button>
       <button class="btn" id="chordsBtn">🎸 Chords</button>
       <button class="btn" id="editBtn">Edit</button>
       <button class="btn danger" id="deleteBtn">Delete</button>
+    </div>
+    <div id="readBar">
+      <button id="rbPrev" title="Previous song"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <button id="rbMinus" title="Smaller text">A-</button>
+      <button id="rbPlus" title="Bigger text">A+</button>
+      <button id="rbFav" title="Favourite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17.3l-6.2 3.6 1.6-7-5.4-4.7 7.1-.6L12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7z"/></svg></button>
+      <button id="rbPresent" title="Present">&#9654; Present</button>
+      <button id="rbNext" title="Next song"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 18l6-6-6-6"/></svg></button>
     </div>
   </div>
 
@@ -778,11 +985,17 @@ body{
   <div class="drawer-item" id="mismatchNavItem" style="cursor:pointer;display:none;">
     <span>⚠️ Check Data Issues</span>
   </div>
+  <div class="drawer-item" id="todayPickNavItem" style="cursor:pointer;display:none;">
+    <span>📌 Choose Today's songs</span>
+  </div>
+  <div class="drawer-item" id="geminiNavItem" style="cursor:pointer;display:none;">
+    <span>✨ Gemini settings</span>
+  </div>
   <div class="drawer-item" id="installNavItem" style="cursor:pointer;display:none;">
     <span>⬇️ Install app</span>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
-  <div class="drawer-foot">Prarthana Bhavan Songbook &middot; v22</div>
+  <div class="drawer-foot">Prarthana Bhavan Songbook &middot; v24</div>
 </div>
 
 
@@ -799,7 +1012,11 @@ body{
   </div>
   <div class="presenter-float-btn presenter-thumbs-toggle" id="presenterThumbsToggle" title="Show/hide page thumbnails">▤</div>
   <div class="presenter-float-btn" id="presenterCastBtn" title="Cast to TV/Chromecast" style="display:none;">⛶</div>
-  <div class="presenter-float-btn" id="presenterBgToggle" title="Soft moving background on or off">✦</div>
+  <div class="presenter-float-btn" id="presenterBgToggle" title="Moving background on or off">✦</div>
+  <div class="presenter-float-btn" id="presenterThemeBtn" title="Colour theme">🎨</div>
+  <div class="presenter-float-btn" id="presenterListenBtn" title="Listen and follow the singing">🎤</div>
+  <div id="listenPill"></div>
+  <div class="presenter-themes" id="presenterThemes"></div>
   <div class="presenter-float-btn" id="presenterZoomMinus" title="Zoom out">A-</div>
   <div class="presenter-float-btn presenter-zoom-pct" id="presenterZoomPct" title="Reset to 100%">100%</div>
   <div class="presenter-float-btn" id="presenterZoomPlus" title="Zoom in">A+</div>
@@ -811,6 +1028,17 @@ body{
 <div class="overlay" id="modalOverlay">
   <div class="modal">
     <h2 id="modalHeading">Add a Song</h2>
+    <div class="photo-box" id="photoBox">
+      <label id="photoBoxLabel">Add the lyrics from a photo</label>
+      <div class="photo-row">
+        <button type="button" class="btn" id="photoCamBtn">📷 Take photo</button>
+        <button type="button" class="btn" id="photoGalBtn">🖼️ From gallery</button>
+        <button type="button" class="btn" id="photoBatchBtn">📚 Many songs</button>
+      </div>
+      <input type="file" accept="image/*" capture="environment" id="inpPhotoCam" style="display:none;">
+      <input type="file" accept="image/*" multiple id="inpPhotoGal" style="display:none;">
+      <div class="chords-status" id="photoStatus" style="margin:8px 0 0;"></div>
+    </div>
     <div class="field">
       <label>Title</label>
       <input type="text" id="inpTitle" placeholder="e.g. Way Maker">
@@ -934,15 +1162,120 @@ body{
       <label>Original key (optional)</label>
       <input type="text" id="inpChordsKey" placeholder="e.g. G or Am" style="max-width:140px;">
     </div>
-    <details class="chords-setup" id="chordsSetup">
-      <summary>One-time setup: lookup service address</summary>
-      <input type="text" id="inpChordsApiUrl" placeholder="https://...run.app">
-      <button class="btn" id="chordsApiSaveBtn" style="margin-top:8px;">Save address</button>
-    </details>
+    <div class="chords-setup"><a href="#" id="chordsGeminiLink" style="color:var(--burgundy);font-weight:600;">✨ Gemini settings</a></div>
     <div class="modal-actions">
       <button class="btn danger" id="chordsRemoveBtn">Remove</button>
       <button class="btn" id="chordsCancelBtn">Cancel</button>
       <button class="btn primary" id="chordsSaveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- GEMINI SETTINGS -->
+<div class="overlay" id="geminiOverlay">
+  <div class="modal">
+    <h2>✨ Gemini</h2>
+    <div style="font-size:13px;color:var(--ink-soft);margin:-8px 0 12px;line-height:1.5;">Used to find chords on the web, read lyrics from photos and convert Hindi to Devanagari. Paste the key once; it is saved for every device.</div>
+    <div class="field">
+      <label>Gemini API key</label>
+      <input type="password" id="inpGeminiKey" placeholder="AIza..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label>Model (leave as it is unless Google renames it)</label>
+      <input type="text" id="inpGeminiModel" placeholder="gemini-flash-latest">
+    </div>
+    <div style="font-size:12px;color:var(--ink-soft);line-height:1.5;margin-bottom:10px;">Lock the key in Google so it only works from <b>songs.prarthanabhavan.com/*</b> (Google AI Studio or Cloud Console, API key, Website restrictions).</div>
+    <div class="chords-status" id="geminiStatus"></div>
+    <div class="modal-actions">
+      <button class="btn" id="geminiTestBtn">Test</button>
+      <button class="btn" id="geminiCancelBtn">Close</button>
+      <button class="btn primary" id="geminiSaveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHOOSE TODAY'S SONGS -->
+<div class="overlay" id="todayPickOverlay">
+  <div class="modal">
+    <h2>📌 Today's songs</h2>
+    <input type="text" id="todayPickSearch" placeholder="Search songs…" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--hairline);font:inherit;">
+    <div class="pick-list" id="todayPickList"></div>
+    <div class="pick-count" id="todayPickCount"></div>
+    <div class="modal-actions">
+      <button class="btn danger" id="todayPickClearBtn">Clear all</button>
+      <button class="btn" id="todayPickCancelBtn">Cancel</button>
+      <button class="btn primary" id="todayPickSaveBtn">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- v24: MORE SHEET -->
+<div class="overlay" id="moreOverlay">
+  <div class="modal">
+    <h2>More</h2>
+    <div class="more-grid">
+      <button class="more-item" id="miVideos"><span>🎬</span>Videos</button>
+      <button class="more-item" id="miLetters"><span>🔤</span>Browse by letter</button>
+      <button class="more-item" id="miRoman"><span>Aa</span>Romanized list</button>
+      <button class="more-item" id="miDark"><span>🌙</span>Dark mode</button>
+      <button class="more-item" id="miInstall" style="display:none;"><span>⬇️</span>Install app</button>
+      <button class="more-item adm" id="miAdd"><span>＋</span>Add a song</button>
+      <button class="more-item adm" id="miBatch"><span>📚</span>Add from photos</button>
+      <button class="more-item adm" id="miPaste"><span>📋</span>Paste many songs</button>
+      <button class="more-item adm" id="miToday"><span>📌</span>Today's songs</button>
+      <button class="more-item adm" id="miDup"><span>🧹</span>Find duplicates</button>
+      <button class="more-item adm" id="miIssues"><span>⚠️</span>Check data issues</button>
+      <button class="more-item adm" id="miImport"><span>⇪</span>Import songs</button>
+      <button class="more-item adm" id="miGemini"><span>✨</span>Gemini settings</button>
+      <button class="more-item adm" id="miLock"><span>🔒</span>Lock editing</button>
+    </div>
+    <div class="modal-actions"><button class="btn" id="moreCloseBtn">Close</button></div>
+  </div>
+</div>
+
+<!-- v24: ADD MANY SONGS -->
+<div class="overlay" id="batchOverlay">
+  <div class="modal">
+    <h2>📚 Add many songs</h2>
+    <div class="batch-tabs"><button id="bTabPhotos" class="on">From photos</button><button id="bTabPaste">Paste text</button></div>
+    <div id="bPhotos">
+      <p class="batch-hint">Choose as many pictures as you like. One picture can hold one song or several. Gemini reads each song and saves it. If a song looks like one already in the songbook, you are asked what to do.</p>
+      <label class="batch-chk"><input type="checkbox" id="bOne"> These photos are pages of ONE song</label>
+      <div class="photo-row"><button type="button" class="btn" id="bPickBtn">🖼️ Choose photos</button><button type="button" class="btn" id="bCamBtn">📷 Take photo</button></div>
+      <input type="file" accept="image/*" multiple id="bInp" style="display:none;">
+      <input type="file" accept="image/*" capture="environment" id="bCam" style="display:none;">
+    </div>
+    <div id="bPasteBox" style="display:none;">
+      <p class="batch-hint">Type or paste the songs here. First line of each song is its title. Optional second line: Category: Worship. Put a line with only --- between songs.</p>
+      <textarea id="bText" placeholder="Song title&#10;First verse line one&#10;First verse line two&#10;&#10;Second verse...&#10;---&#10;Next song title&#10;..."></textarea>
+      <button type="button" class="btn primary" id="bPasteGo" style="margin-top:10px;width:100%;">Add these songs</button>
+    </div>
+    <div class="batch-log" id="bLog"></div>
+    <div class="chords-status" id="bStatus"></div>
+    <div class="modal-actions"><button class="btn" id="bCloseBtn">Close</button></div>
+  </div>
+</div>
+
+<!-- v24: FIND DUPLICATES -->
+<div class="overlay" id="fdOverlay">
+  <div class="modal">
+    <h2>🧹 Find duplicates</h2>
+    <div class="pick-count" id="fdCount"></div>
+    <div id="fdList"></div>
+    <div class="modal-actions"><button class="btn" id="fdCloseBtn">Close</button></div>
+  </div>
+</div>
+
+<!-- v24: DUPLICATE QUESTION -->
+<div class="overlay" id="dupOverlay" style="z-index:60;">
+  <div class="modal">
+    <h2>This looks like a song you already have</h2>
+    <div class="dup-cols"><div class="dup-card" id="dupExisting"></div><div class="dup-card" id="dupIncoming"></div></div>
+    <div class="dup-actions">
+      <button class="btn primary" id="dupOpenBtn">Open it</button>
+      <button class="btn" id="dupReplaceBtn">Replace its lyrics</button>
+      <button class="btn" id="dupAddBtn">Add anyway</button>
+      <button class="btn" id="dupSkipBtn">Cancel</button>
     </div>
   </div>
 </div>
@@ -1404,12 +1737,22 @@ songsRef.on('value', async (snapshot) => {
 // anyone who opens the app — live, via the same Firebase connection the
 // rest of the app already uses. It won't buzz anyone's phone the way a
 // real push notification would, but it needs no paid service at all.
-let todaysSong = null; // { songId, setAt } or null
+let todaysSong = null; // { songIds:[...], songId (first, for older app copies), setAt } or null
 
 function isSameCalendarDay(ts){
   if(!ts) return false;
   const a = new Date(ts), b = new Date();
   return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate();
+}
+// The songs picked for today (still existing, and only if picked today).
+function todaysIds(){
+  if(!todaysSong || !isSameCalendarDay(todaysSong.setAt)) return [];
+  const raw = Array.isArray(todaysSong.songIds) ? todaysSong.songIds : (todaysSong.songId ? [todaysSong.songId] : []);
+  return raw.filter(id=>songs.some(s=>s.id===id));
+}
+function writeTodays(ids){
+  if(!ids.length) return todaysSongRef.set(null);
+  return todaysSongRef.set({ songIds: ids, songId: ids[0], setAt: Date.now() });
 }
 
 todaysSongRef.on('value', (snapshot)=>{
@@ -1421,40 +1764,49 @@ todaysSongRef.on('value', (snapshot)=>{
 function renderTodaysBanner(){
   const banner = document.getElementById('todaysSongBanner');
   const clearBtn = document.getElementById('todaysSongClearBtn');
-  if(todaysSong && isSameCalendarDay(todaysSong.setAt)){
-    const s = songs.find(x=>x.id===todaysSong.songId);
-    if(s){
-      banner.style.display = 'flex';
-      document.getElementById('todaysSongTitle').textContent = displayTitleFor(s);
-      clearBtn.style.display = unlocked ? 'block' : 'none';
-      return;
+  const ids = todaysIds();
+  if(ids.length){
+    const titleEl = document.getElementById('todaysSongTitle');
+    banner.style.display = 'flex';
+    document.getElementById('todaysSongLabel').textContent = ids.length>1 ? "Today's songs" : "Today's song";
+    if(ids.length===1){
+      titleEl.classList.remove('multi');
+      titleEl.textContent = displayTitleFor(songs.find(x=>x.id===ids[0]));
+    }else{
+      titleEl.classList.add('multi');
+      titleEl.innerHTML = ids.map((id,i)=>`<span class="ts-item" data-id="${escapeHtml(id)}"><b>${i+1}</b>${escapeHtml(displayTitleFor(songs.find(x=>x.id===id)))}</span>`).join('');
     }
+    clearBtn.style.display = unlocked ? 'block' : 'none';
+    return;
   }
   banner.style.display = 'none';
 }
 document.getElementById('todaysSongBanner').addEventListener('click', (e)=>{
   if(e.target.id === 'todaysSongClearBtn') return;
-  if(todaysSong && todaysSong.songId) openDetail(todaysSong.songId);
+  const item = e.target.closest && e.target.closest('.ts-item');
+  const ids = todaysIds();
+  if(item && item.dataset.id) openDetail(item.dataset.id);
+  else if(ids.length) openDetail(ids[0]);
 });
 document.getElementById('todaysSongClearBtn').onclick = (e)=>{
   e.stopPropagation();
+  if(todaysIds().length>1 && !confirm("Clear all of today's songs?")) return;
   todaysSongRef.set(null);
 };
 
 function updateTodaysSongBtn(){
   const btn = document.getElementById('todaysSongBtn');
   if(!btn || !currentSongId) return;
-  const isToday = todaysSong && todaysSong.songId === currentSongId && isSameCalendarDay(todaysSong.setAt);
-  btn.textContent = isToday ? '✕ Clear Today\'s Song' : '📌 Set as Today\'s Song';
+  const on = todaysIds().includes(currentSongId);
+  btn.textContent = on ? "✕ Remove from Today's Songs" : "📌 Add to Today's Songs";
 }
 document.getElementById('todaysSongBtn').onclick = ()=>{
   if(!currentSongId) return;
-  const isToday = todaysSong && todaysSong.songId === currentSongId && isSameCalendarDay(todaysSong.setAt);
-  if(isToday){
-    todaysSongRef.set(null);
-  }else{
-    todaysSongRef.set({ songId: currentSongId, setAt: Date.now() });
-  }
+  const ids = todaysIds();
+  const at = ids.indexOf(currentSongId);
+  if(at>=0) ids.splice(at,1); else ids.push(currentSongId);
+  writeTodays(ids);
+  flashStatus(at>=0 ? "Removed from today's songs" : (ids.length>1 ? "Added. Today's songs: "+ids.length : "Set as today's song"));
 };
 
 async function saveSongs(){
@@ -1471,6 +1823,8 @@ function setUnlocked(val){
   document.getElementById('detailActions').style.display = unlocked ? 'flex' : 'none';
   document.getElementById('importBtn').style.display = unlocked ? 'flex' : 'none';
   document.getElementById('mismatchNavItem').style.display = unlocked ? 'flex' : 'none';
+  document.getElementById('todayPickNavItem').style.display = unlocked ? 'flex' : 'none';
+  document.getElementById('geminiNavItem').style.display = unlocked ? 'flex' : 'none';
   document.getElementById('adminDot').classList.toggle('on', unlocked);
   renderTodaysBanner();
 }
@@ -2496,8 +2850,6 @@ function openChordsModal(id){
   document.getElementById('inpChords').value = s.chords || '';
   document.getElementById('inpChordsSource').value = s.chordsSource || '';
   document.getElementById('inpChordsKey').value = s.chordsKey || '';
-  document.getElementById('inpChordsApiUrl').value = chordsApiUrl;
-  document.getElementById('chordsSetup').open = !chordsApiUrl;
   document.getElementById('chordsRemoveBtn').style.display = s.chords ? '' : 'none';
   setChordsStatus('');
   chordsModalOverlay.classList.add('show');
@@ -2513,29 +2865,21 @@ document.getElementById('chordsBtn').onclick = ()=>{ if(currentSongId) openChord
 document.getElementById('chordsCancelBtn').onclick = ()=>{ history.back(); };
 chordsModalOverlay.addEventListener('click', (e)=>{ if(e.target===chordsModalOverlay) history.back(); });
 
-document.getElementById('chordsApiSaveBtn').onclick = async ()=>{
-  const v = document.getElementById('inpChordsApiUrl').value.trim();
-  if(v && !/^https:\/\//i.test(v)){ setChordsStatus('The address must start with https://', true); return; }
-  chordsApiUrl = v;
-  try{ localStorage.setItem('chordsApiUrl', v); }catch(e){}
-  try{ await db.ref('songbook/config/chordsUrl').set(v); setChordsStatus('Address saved for all devices.'); }
-  catch(e){ setChordsStatus('Saved on this device only (could not save to the shared database).', true); }
-  document.getElementById('chordsSetup').open = !v;
-};
+document.getElementById('chordsGeminiLink').onclick = (e)=>{ e.preventDefault(); openGeminiModal(); };
 
 document.getElementById('chordsFindBtn').onclick = async ()=>{
   const s = songs.find(x=>x.id===chordsEditingId);
   if(!s) return;
-  if(!chordsApiUrl){
-    document.getElementById('chordsSetup').open = true;
-    setChordsStatus('The lookup service is not set up yet. Add its address below first, or paste chords by hand.', true);
+  if(!geminiKey){
+    setChordsStatus('Add the Gemini key first (one time), then tap Find again.', true);
+    openGeminiModal();
     return;
   }
   const existing = document.getElementById('inpChords').value.trim();
   if(existing && !confirm('Replace the chords already in the box with the search result?')) return;
   const btn = document.getElementById('chordsFindBtn');
   btn.disabled = true;
-  setChordsStatus('Searching the web for this song’s chords… this can take up to a minute.');
+  setChordsStatus('Gemini is searching the web for this song’s chords… this can take up to a minute.');
   chordsAbort = new AbortController();
   const timer = setTimeout(()=>{ try{ chordsAbort.abort(); }catch(e){} }, 150000);
   try{
@@ -2545,14 +2889,8 @@ document.getElementById('chordsFindBtn').onclick = async ()=>{
     const romanTitle = TRANSLITERATABLE.includes(s.language)
       ? (s.translitTitle != null ? s.translitTitle : romanizeTitleCase(s.title, s.language))
       : s.title;
-    const r = await fetch(chordsApiUrl, {
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body: JSON.stringify({pin: EDIT_PIN, title: s.title, romanTitle, language: s.language||'', lyrics: roman.slice(0,600)}),
-      signal: chordsAbort.signal
-    });
-    const data = await r.json().catch(()=>({}));
-    if(!r.ok){ throw new Error(data.error || ('Error ' + r.status)); }
+    const g = await geminiCall([{text: buildChordsPrompt({title:s.title, romanTitle, language:s.language||'', lyrics: roman.slice(0,600)})}], {search:true, signal: chordsAbort.signal});
+    const data = parseChordsReply(g.text);
     if(!data.found){
       setChordsStatus('Nothing found. ' + (data.note||'') + ' You can paste chords by hand instead.', true);
     }else{
@@ -2732,7 +3070,9 @@ function sendCastUpdate(){
   try{
     castConnection.send(JSON.stringify({
       pageText: presenterPages[presenterIndex] || '',
-      fontSize: presenterFontSize
+      fontSize: presenterFontSize,
+      bg: (typeof curTheme!=='undefined' && curTheme) ? curTheme.bg : '#fff',
+      fg: (typeof curTheme!=='undefined' && curTheme) ? curTheme.fg : '#1A1A1A'
     }));
   }catch(e){}
 }
@@ -2774,6 +3114,8 @@ if(navigator.presentation && navigator.presentation.receiver){
         const msg = JSON.parse(e.data);
         stage.textContent = msg.pageText || '';
         stage.style.fontSize = (msg.fontSize || 34) + 'px';
+        stage.style.background = msg.bg || '#fff';
+        stage.style.color = msg.fg || '#1a1a1a';
       }catch(err){}
     });
   }
@@ -2817,7 +3159,7 @@ document.getElementById('importGoBtn').onclick = async ()=>{
     return;
   }
   if(replaceAll) songs = [];
-  let added = 0;
+  let added = 0, dupSkipped = 0;
   let fixedNum = songs.reduce((m,s)=>Math.max(m, s.fixedNumber||0), 0);
   items.forEach(item=>{
     const title = (item.title||'').trim();
@@ -2825,6 +3167,7 @@ document.getElementById('importGoBtn').onclick = async ()=>{
     const lyrics = item.lyrics || '';
     const category = (item.category||'').trim() || 'General';
     const language = item.language || detectLanguage(title + ' ' + lyrics);
+    if(!replaceAll && findDuplicate({title, lyrics})){ dupSkipped += 1; return; }
     fixedNum += 1;
     songs.push({ id: uid(), title, category, language, lyrics, fixedNumber: fixedNum, createdAt: Date.now() });
     added += 1;
@@ -2834,7 +3177,7 @@ document.getElementById('importGoBtn').onclick = async ()=>{
     return;
   }
   await saveSongs();
-  flashStatus(replaceAll ? `Replaced list with ${added} song${added===1?'':'s'}` : `Added ${added} song${added===1?'':'s'}`);
+  flashStatus(replaceAll ? `Replaced list with ${added} song${added===1?'':'s'}` : `Added ${added} song${added===1?'':'s'}` + (dupSkipped ? ` (${dupSkipped} duplicate${dupSkipped===1?'':'s'} skipped)` : ''));
   history.back();
   render();
 };
@@ -2851,8 +3194,11 @@ history.replaceState({screen:'list'}, '', '#list');
 
 window.addEventListener('popstate', ()=>{
   if(presenterOverlay.classList.contains('show')){ _closePresenter(); return; }
+  for(let i=EXTRA_OVERLAYS.length-1;i>=0;i--){ if(EXTRA_OVERLAYS[i].el.classList.contains('show')){ EXTRA_OVERLAYS[i].close(); return; } }
   if(importOverlay.classList.contains('show')){ _closeImportModal(); return; }
   if(pinOverlay.classList.contains('show')){ _closePinModal(); return; }
+  if(geminiOverlay.classList.contains('show')){ _closeGeminiModal(); return; }
+  if(todayPickOverlay.classList.contains('show')){ _closeTodayPick(); return; }
   if(chordsModalOverlay.classList.contains('show')){ _closeChordsModal(); return; }
   if(translitModalOverlay.classList.contains('show')){ _closeTranslitModal(); return; }
   if(overlay.classList.contains('show')){ _closeModal(); return; }
@@ -2935,6 +3281,837 @@ let deferredInstall = null;
 if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
   window.addEventListener('load', ()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); });
 }
+
+
+// ================= v23: Gemini =================
+let geminiKey = '', geminiModel = '';
+try{ geminiKey = localStorage.getItem('geminiKey') || ''; geminiModel = localStorage.getItem('geminiModel') || ''; }catch(e){}
+try{
+  db.ref('songbook/config/geminiKey').on('value', snap=>{ const v = snap.val(); if(typeof v==='string' && v){ geminiKey = v; try{ localStorage.setItem('geminiKey', v); }catch(e){} } });
+  db.ref('songbook/config/geminiModel').on('value', snap=>{ const v = snap.val(); if(typeof v==='string' && v){ geminiModel = v; try{ localStorage.setItem('geminiModel', v); }catch(e){} } });
+}catch(e){}
+const GEMINI_DEFAULT_MODEL = 'gemini-flash-latest';
+const GEMINI_FALLBACK_MODELS = ['gemini-3.6-flash','gemini-3.5-flash'];
+
+// One call to Gemini. parts = [{text}|{inline_data}], opts = {search, json, signal}
+async function geminiCall(parts, opts){
+  opts = opts || {};
+  if(!geminiKey) throw new Error('The Gemini key is not set yet.');
+  const models = [geminiModel || GEMINI_DEFAULT_MODEL].concat(GEMINI_FALLBACK_MODELS).filter((m,i,a)=>a.indexOf(m)===i);
+  const body = { contents:[{role:'user', parts}], generationConfig:{ temperature: opts.temperature!=null ? opts.temperature : 0.2 } };
+  if(opts.json) body.generationConfig.responseMimeType = 'application/json';
+  if(opts.search) body.tools = [{ google_search:{} }];
+  let lastErr = null;
+  for(const m of models){
+    let r, data;
+    try{
+      r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent', {
+        method:'POST', headers:{'Content-Type':'application/json','x-goog-api-key':geminiKey}, body: JSON.stringify(body), signal: opts.signal
+      });
+      data = await r.json().catch(()=>({}));
+    }catch(e){
+      if(e.name==='AbortError') throw e;
+      lastErr = new Error('Could not reach Gemini. Check the internet connection.'); continue;
+    }
+    if(r.ok){
+      const cand = data.candidates && data.candidates[0];
+      const text = cand && cand.content && cand.content.parts ? cand.content.parts.map(x=>x.text||'').join('') : '';
+      if(!text.trim()) throw new Error('Gemini returned nothing. It may have blocked the picture or the request.');
+      return { text, model:m };
+    }
+    const msg = (data && data.error && data.error.message) || ('HTTP '+r.status);
+    if(r.status===404 || (r.status===400 && /model|not found|not supported/i.test(msg) && !/API key/i.test(msg))){ lastErr = new Error('Model '+m+' is not available. '+msg); continue; }
+    if(r.status===400 && /API key/i.test(msg)) throw new Error('The Gemini key is not valid. Check it in Gemini settings.');
+    if(r.status===403) throw new Error('Gemini refused the request. The key may be locked to a different website, or the Generative Language API is not turned on for it.');
+    if(r.status===429) throw new Error('Gemini limit reached for now. Wait a minute and try again.');
+    if(r.status===503){ lastErr = new Error('Gemini is busy. '+msg); continue; }
+    throw new Error('Gemini error: '+msg);
+  }
+  throw lastErr || new Error('Gemini did not answer.');
+}
+function geminiJson(text){
+  const a = text.indexOf('{'), b = text.lastIndexOf('}');
+  if(a<0 || b<=a) return null;
+  try{ return JSON.parse(text.slice(a,b+1)); }catch(e){ return null; }
+}
+
+// ---- Gemini settings box ----
+const geminiOverlay = document.getElementById('geminiOverlay');
+function setGeminiStatus(msg, warn){ const el=document.getElementById('geminiStatus'); el.textContent=msg||''; el.classList.toggle('warn',!!warn); }
+function openGeminiModal(){
+  document.getElementById('inpGeminiKey').value = geminiKey;
+  document.getElementById('inpGeminiModel').value = geminiModel;
+  setGeminiStatus('');
+  geminiOverlay.classList.add('show');
+  history.pushState({screen:'gemini'}, '', '#gemini');
+}
+function _closeGeminiModal(){ geminiOverlay.classList.remove('show'); }
+document.getElementById('geminiCancelBtn').onclick = ()=>{ history.back(); };
+geminiOverlay.addEventListener('click', (e)=>{ if(e.target===geminiOverlay) history.back(); });
+document.getElementById('geminiNavItem').onclick = ()=>{ _closeDrawer(); setTimeout(openGeminiModal, 60); };
+document.getElementById('geminiSaveBtn').onclick = async ()=>{
+  const k = document.getElementById('inpGeminiKey').value.trim();
+  const m = document.getElementById('inpGeminiModel').value.trim();
+  geminiKey = k; geminiModel = m;
+  try{ localStorage.setItem('geminiKey', k); localStorage.setItem('geminiModel', m); }catch(e){}
+  try{
+    await db.ref('songbook/config/geminiKey').set(k);
+    await db.ref('songbook/config/geminiModel').set(m);
+    setGeminiStatus('Saved for all devices.');
+  }catch(e){ setGeminiStatus('Saved on this device only (could not save to the shared database).', true); }
+};
+document.getElementById('geminiTestBtn').onclick = async ()=>{
+  geminiKey = document.getElementById('inpGeminiKey').value.trim();
+  geminiModel = document.getElementById('inpGeminiModel').value.trim();
+  setGeminiStatus('Testing…');
+  try{ const g = await geminiCall([{text:'Reply with the single word OK.'}]); setGeminiStatus('Works. Model used: '+g.model+'.'); }
+  catch(e){ setGeminiStatus(e.message, true); }
+};
+
+// ---- Chords by Gemini ----
+function buildChordsPrompt({title, romanTitle, language, lyrics}){
+  const firstLines = String(lyrics||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).join(' / ');
+  return `Find a guitar/keyboard CHORD SHEET (lyrics with chords) for this church song.
+
+Song title: ${title}${romanTitle && romanTitle!==title ? ' (romanized: '+romanTitle+')' : ''}
+Language: ${language||'unknown'}
+First lines (may be in a native script or romanized): ${firstLines||'(not provided)'}
+
+Rules:
+- Search the web for a page that has this exact song with chords. Chord sites in any language are fine. Prefer pages with chords written above the lyrics.
+- Only accept a page that is clearly the SAME song (title AND opening lines match, allowing for spelling or romanization differences). If you are not sure, answer not found. NEVER invent or guess chords.
+- Write the lyrics in ROMANIZED (English letters) form, even if the page or the song is in Hindi, Kannada, Telugu or another language.
+- Output the sheet as plain text: a chord line, then the lyric line directly under it. Keep each chord above the syllable where it changes, using spaces for alignment. Put a blank line between verses and the chorus.
+- Do not add commentary inside the sheet.
+
+Reply with ONLY a JSON object, no markdown fences, no other text:
+{"found": true or false, "key": "original key such as G or Am, or empty", "sourceUrl": "the page URL you used, or empty", "chords": "the full chord sheet text with \\n for line breaks, or empty", "note": "one short sentence, for example why nothing was found"}`;
+}
+function _chordLines(t){
+  return String(t||'').split('\n').filter(l=>{
+    const tk = l.trim().split(/\s+/).filter(Boolean);
+    return tk.length && tk.every(x=>CHORD_RE.test(x.replace(/[|()]/g,'')));
+  }).length;
+}
+function parseChordsReply(text){
+  const j = geminiJson(text);
+  if(!j) return { found:false, note:'Gemini answered in an unexpected way. Please try again.' };
+  const chords = String(j.chords||'').replace(/\r/g,'').replace(/\s+$/,'');
+  if(!j.found || !chords.trim()) return { found:false, note: j.note||'' };
+  if(_chordLines(chords) < 2) return { found:false, note:'The result did not look like a chord sheet.' };
+  return { found:true, chords, key:String(j.key||''), sourceUrl:String(j.sourceUrl||''), note:String(j.note||'') };
+}
+
+// ---- Lyrics from a photo ----
+async function fileToJpegB64(file, maxSide){
+  maxSide = maxSide || 1600;
+  let bmp;
+  try{ bmp = await createImageBitmap(file, {imageOrientation:'from-image'}); }
+  catch(e){
+    bmp = await new Promise((ok,no)=>{ const i=new Image(); i.onload=()=>ok(i); i.onerror=()=>no(new Error('Could not open this picture.')); i.src=URL.createObjectURL(file); });
+  }
+  const w = bmp.width || bmp.naturalWidth, h = bmp.height || bmp.naturalHeight;
+  const sc = Math.min(1, maxSide/Math.max(w,h));
+  const c = document.createElement('canvas'); c.width = Math.round(w*sc); c.height = Math.round(h*sc);
+  const ctx = c.getContext('2d'); ctx.fillStyle='#fff'; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(bmp,0,0,c.width,c.height);
+  return c.toDataURL('image/jpeg',0.85).split(',')[1];
+}
+async function readSongFromPhotos(files){
+  const parts = [];
+  for(const f of files) parts.push({ inline_data:{ mime_type:'image/jpeg', data: await fileToJpegB64(f) } });
+  const cats = getCategoryList().slice(0,40).join(', ') || 'Worship, Hymn';
+  parts.push({ text:
+`The ${files.length>1?files.length+' pictures are pages':'picture is a page'} of ONE church song (lyrics, sometimes with chords), photographed from a songbook, paper or screen.
+Read it and reply with ONLY a JSON object:
+{"title": "song title", "language": "English or Hindi or Kannada or Telugu", "category": "best match from: ${cats} (or General)", "lyrics": "the full lyrics"}
+
+Rules:
+- Copy the lyrics exactly as printed, in the ORIGINAL script. Do NOT translate and do NOT romanize.
+- Keep the line breaks. Put a blank line between verses and the chorus. Use \\n for line breaks inside the JSON string.
+- If chords are printed above the lines, keep them on their own line above the lyric line.
+- Leave out page numbers, headers, copyright lines and anything that is not part of the song.
+- If the title is not visible, use the first line of the song as the title.
+- If the picture holds no song lyrics at all, reply {"error": "short reason"}.` });
+  const g = await geminiCall(parts, {json:true, temperature:0.1});
+  const j = geminiJson(g.text);
+  if(!j) throw new Error('Gemini answered in an unexpected way. Please try again.');
+  if(j.error) throw new Error('No song lyrics found in the picture. '+j.error);
+  const lyrics = String(j.lyrics||'').replace(/\r/g,'').trim();
+  if(!lyrics) throw new Error('No lyrics could be read. Try a clearer, closer photo.');
+  let language = String(j.language||'');
+  if(!['English','Hindi','Kannada','Telugu'].includes(language)) language = detectLanguage(lyrics);
+  return { title:String(j.title||'').trim(), category:String(j.category||'').trim(), language, lyrics };
+}
+function setPhotoBusy(msg, warn){
+  const el = document.getElementById('photoStatus'); el.textContent = msg||''; el.classList.toggle('warn',!!warn);
+  const busy = !!msg && !warn && /…$/.test(msg);
+  document.getElementById('photoCamBtn').disabled = busy; document.getElementById('photoGalBtn').disabled = busy;
+}
+async function handlePhotoFiles(fileList){
+  const files = [...fileList].filter(f=>/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name||''));
+  if(!files.length) return;
+  if(!geminiKey){ setPhotoBusy('Add the Gemini key first (one time), then choose the photo again.', true); openGeminiModal(); return; }
+  setPhotoBusy('Reading the lyrics from '+(files.length>1?files.length+' photos':'the photo')+'…');
+  try{
+    const r = await readSongFromPhotos(files);
+    if(editingId){
+      // Editing: put the text into the boxes; the admin saves as usual.
+      const t = document.getElementById('inpTitle'), l = document.getElementById('inpLyrics');
+      if(!t.value.trim() && r.title) t.value = r.title;
+      l.value = l.value.trim() ? (l.value.replace(/\s+$/,'') + '\n\n' + r.lyrics) : r.lyrics;
+      languageManuallySet = true;
+      document.getElementById('inpLanguage').value = r.language;
+      toggleDevanagariDraftBtn(); updateLangPreview();
+      setPhotoBusy('Lyrics added to the box below. Check them, then Save.');
+      return;
+    }
+    // New song: duplicate check first (v24), then save straight away.
+    {
+      const cand = { title: document.getElementById('inpTitle').value.trim() || r.title, lyrics: r.lyrics, language: r.language };
+      const dd = findDuplicate(cand);
+      if(dd){
+        setPhotoBusy('');
+        const ch = await askDuplicate(dd, cand, true);
+        if(ch==='skip'){ setPhotoBusy('Not added.'); return; }
+        if(ch==='open'){ history.back(); setTimeout(()=>openDetail(dd.id), 320); return; }
+        if(ch==='replace'){
+          applyReplace(dd, cand); await saveSongs(); history.back();
+          setTimeout(()=>{ render(); openDetail(dd.id); flashStatus('Lyrics replaced from the photo.'); }, 320);
+          return;
+        }
+      }
+    }
+    const typedCat = document.getElementById('inpCategory').value.trim();
+    const typedTitle = document.getElementById('inpTitle').value.trim();
+    const id = uid();
+    songs.push({ id, title: typedTitle || r.title || 'Untitled song', category: typedCat || r.category || 'General', lyrics: r.lyrics, language: r.language, fixedNumber: nextFixedNumber(), createdAt: Date.now() });
+    await saveSongs();
+    setPhotoBusy('');
+    history.back();
+    setTimeout(()=>{ render(); openDetail(id); flashStatus('Song added from the photo. Check the lyrics; tap Edit to fix anything.'); }, 220);
+  }catch(e){
+    setPhotoBusy(e.name==='AbortError' ? 'Cancelled.' : e.message, true);
+  }
+}
+document.getElementById('photoCamBtn').onclick = ()=>document.getElementById('inpPhotoCam').click();
+document.getElementById('photoGalBtn').onclick = ()=>document.getElementById('inpPhotoGal').click();
+['inpPhotoCam','inpPhotoGal'].forEach(id=>{
+  document.getElementById(id).addEventListener('change', (e)=>{ const fl=[...e.target.files]; e.target.value=''; handlePhotoFiles(fl); });
+});
+// label + status reset whenever the add/edit box opens
+(function(){
+  const orig = openModal;
+  openModal = function(editId){
+    orig(editId);
+    document.getElementById('photoBoxLabel').textContent = editId ? 'Add more lyrics from a photo (goes into the box below)' : 'Add the song from a photo (saved straight away)';
+    setPhotoBusy('');
+  };
+})();
+
+// ---- Devanagari draft: Gemini when the key is set, the built-in guess otherwise ----
+(function(){
+  const btn = document.getElementById('devanagariDraftBtn');
+  const builtin = btn.onclick;
+  btn.onclick = async function(ev){
+    if(!geminiKey) return builtin.call(this, ev);
+    const titleEl = document.getElementById('inpTitle'), lyricsEl = document.getElementById('inpLyrics');
+    if(!titleEl.value.trim() && !lyricsEl.value.trim()) return;
+    if(!confirm('Gemini will convert the Title and Lyrics from English letters to Devanagari and replace what is typed now. Please proofread afterwards. Continue?')) return;
+    btn.disabled = true; flashStatus('Converting with Gemini…');
+    try{
+      const g = await geminiCall([{text:'Convert this romanized Hindi church song (typed in English letters) into correct Devanagari Hindi. Keep every line break and blank line exactly. Do not translate, add or remove words. Use standard Hindi spelling, as in a printed Hindi hymn book.\nReply with ONLY a JSON object: {"title": "...", "lyrics": "..."} using \\n for line breaks.\n\nTITLE: '+titleEl.value+'\n\nLYRICS:\n'+lyricsEl.value}], {json:true, temperature:0.1});
+      const j = geminiJson(g.text);
+      if(!j || !j.lyrics) throw new Error('Unexpected answer');
+      if(j.title) titleEl.value = j.title;
+      lyricsEl.value = j.lyrics;
+      updateLangPreview();
+      flashStatus('Devanagari draft ready. Please proofread it');
+    }catch(e){
+      flashStatus('Gemini could not convert it ('+e.message+'). Using the built-in guess.');
+      titleEl.value = romanToDevanagari(titleEl.value); lyricsEl.value = romanToDevanagari(lyricsEl.value); updateLangPreview();
+    }finally{ btn.disabled = false; }
+  };
+})();
+
+// ================= v23: choose several Today's songs =================
+const todayPickOverlay = document.getElementById('todayPickOverlay');
+let pickOrder = [];
+function renderTodayPick(){
+  const q = document.getElementById('todayPickSearch').value.trim().toLowerCase();
+  const list = songs.slice().sort((a,b)=>(a.fixedNumber||0)-(b.fixedNumber||0))
+    .filter(s=>!q || (s.title||'').toLowerCase().includes(q) || (s.translitTitle||'').toLowerCase().includes(q) || String(s.fixedNumber||'')===q);
+  document.getElementById('todayPickList').innerHTML = list.map(s=>{
+    const at = pickOrder.indexOf(s.id);
+    return `<div class="pick-row${at>=0?' on':''}" data-id="${escapeHtml(s.id)}"><input type="checkbox" ${at>=0?'checked':''} tabindex="-1"><span class="pn">${s.fixedNumber?('#'+s.fixedNumber):''}</span><span class="pt">${escapeHtml(displayTitleFor(s))}</span>${at>=0?`<span class="po">${at+1}</span>`:''}</div>`;
+  }).join('') || '<div style="padding:14px;color:var(--ink-soft);">No songs match.</div>';
+  document.getElementById('todayPickCount').textContent = pickOrder.length ? (pickOrder.length+' selected. The numbers show the order in the banner.') : 'Tap songs to select them.';
+}
+function openTodayPick(){
+  pickOrder = todaysIds().slice();
+  document.getElementById('todayPickSearch').value = '';
+  renderTodayPick();
+  todayPickOverlay.classList.add('show');
+  history.pushState({screen:'todayPick'}, '', '#todayPick');
+}
+function _closeTodayPick(){ todayPickOverlay.classList.remove('show'); }
+document.getElementById('todayPickNavItem').onclick = ()=>{ _closeDrawer(); setTimeout(openTodayPick, 60); };
+document.getElementById('todayPickSearch').addEventListener('input', renderTodayPick);
+document.getElementById('todayPickList').addEventListener('click', (e)=>{
+  const row = e.target.closest('.pick-row'); if(!row) return;
+  const id = row.dataset.id, at = pickOrder.indexOf(id);
+  if(at>=0) pickOrder.splice(at,1); else pickOrder.push(id);
+  renderTodayPick();
+});
+document.getElementById('todayPickCancelBtn').onclick = ()=>{ history.back(); };
+todayPickOverlay.addEventListener('click', (e)=>{ if(e.target===todayPickOverlay) history.back(); });
+document.getElementById('todayPickClearBtn').onclick = ()=>{ pickOrder = []; renderTodayPick(); };
+document.getElementById('todayPickSaveBtn').onclick = async ()=>{
+  await writeTodays(pickOrder.slice());
+  history.back();
+  flashStatus(pickOrder.length ? ("Today's songs saved: "+pickOrder.length) : "Today's songs cleared");
+};
+
+// ================= v24 =================
+// Extra overlays register here so the back button closes the top one first.
+const EXTRA_OVERLAYS = [];
+function regOverlay(el, close){ EXTRA_OVERLAYS.push({el, close}); }
+function showSheet(el, name){ el.classList.add('show'); history.pushState({screen:name}, '', '#'+name); }
+function closeThen(fn){ history.back(); setTimeout(fn, 220); }
+const $ = id => document.getElementById(id);
+
+// ---------- admin visibility + top-level hooks ----------
+(function(){
+  const su = setUnlocked;
+  setUnlocked = function(v){ su(v); document.body.classList.toggle('admin-on', !!v); };
+  const r = render;
+  render = function(){ r(); v24AfterRender(); };
+  const ufi = updateFavIcon;
+  updateFavIcon = function(f){ ufi(f); const b=$('rbFav'); if(b) b.classList.toggle('on', !!f); };
+  const udn = updateDetailNavButtons;
+  updateDetailNavButtons = function(){
+    udn();
+    const idx = currentFilteredOrder.indexOf(currentSongId);
+    $('rbPrev').disabled = idx <= 0;
+    $('rbNext').disabled = idx === -1 || idx >= currentFilteredOrder.length - 1;
+  };
+})();
+
+function renderCatChips(){
+  const box = $('catChips'); if(!box) return;
+  const cats = getCategoryList();
+  const inLang = songs.filter(s=> activeLanguage==='All' || (s.language||'English')===activeLanguage);
+  const cnt = c => inLang.filter(s=>(s.category||'General')===c).length;
+  box.innerHTML = '';
+  const mk = (label, val, n)=>{
+    const b = document.createElement('button');
+    b.className = 'cat-chip' + (activeCategory===val ? ' on' : '');
+    b.innerHTML = escapeHtml(label) + (n!=null ? `<small>${n}</small>` : '');
+    b.onclick = ()=>{ activeCategory = (activeCategory===val && val!=='All') ? 'All' : val; render(); };
+    box.appendChild(b);
+  };
+  mk('All categories', 'All', inLang.length);
+  cats.forEach(c=>{ const n = cnt(c); if(n) mk(c, c, n); });
+}
+function v24AfterRender(){
+  renderCatChips();
+  const q = $('searchInput').value;
+  $('searchClear').classList.toggle('show', !!q);
+  $('tabFav').classList.toggle('on', showFavOnly);
+  $('tabSongs').classList.toggle('on', !showFavOnly && !q);
+  $('tabSearch').classList.toggle('on', !!q && !showFavOnly);
+  $('tbFav').classList.toggle('on', showFavOnly);
+  $('tbRoman').classList.toggle('on', listShowRomanized);
+}
+
+// ---------- search box ----------
+$('searchInput').placeholder = 'Search title, number or lyrics';
+$('searchInput').addEventListener('input', v24AfterRender);
+$('searchClear').onclick = ()=>{ $('searchInput').value=''; render(); $('searchInput').focus(); };
+
+// ---------- bottom tab bar (phones) ----------
+$('tabSongs').onclick = ()=>{
+  $('searchInput').value=''; activeCategory='All'; activeLetter=null; setFavOnly(false);
+  $('headerCollapsible').classList.remove('collapsed');
+  render(); songListEl.scrollTop = 0;
+};
+$('tabSearch').onclick = ()=>{
+  $('headerCollapsible').classList.remove('collapsed');
+  setFavOnly(false);
+  $('searchInput').focus(); $('searchInput').select();
+};
+$('tabBrowse').onclick = ()=> openDrawer();
+$('tabFav').onclick = ()=>{ setFavOnly(!showFavOnly); render(); songListEl.scrollTop = 0; };
+$('tabMore').onclick = openMore;
+
+// ---------- More sheet ----------
+const moreOverlay = $('moreOverlay');
+function openMore(){
+  $('miInstall').style.display = ($('installNavItem').style.display && $('installNavItem').style.display!=='none') ? 'flex' : 'none';
+  showSheet(moreOverlay, 'more');
+}
+function _closeMore(){ moreOverlay.classList.remove('show'); }
+regOverlay(moreOverlay, _closeMore);
+moreOverlay.addEventListener('click', e=>{ if(e.target===moreOverlay) history.back(); });
+$('moreCloseBtn').onclick = ()=>history.back();
+$('miVideos').onclick  = ()=> closeThen(()=>$('videosNavItem').click());
+$('miLetters').onclick = ()=> closeThen(()=>$('lettersNavItem').click());
+$('miRoman').onclick   = ()=>{ $('listTranslitToggle').click(); };
+$('miDark').onclick    = ()=>{ $('darkModeToggle').click(); };
+$('miInstall').onclick = ()=> closeThen(()=>$('installNavItem').click());
+$('miAdd').onclick     = ()=> closeThen(()=>openModal(null));
+$('miBatch').onclick   = ()=> closeThen(()=>openBatch('photos'));
+$('miPaste').onclick   = ()=> closeThen(()=>openBatch('paste'));
+$('miToday').onclick   = ()=> closeThen(()=>openTodayPick());
+$('miDup').onclick     = ()=> closeThen(()=>openFindDup());
+$('miIssues').onclick  = ()=> closeThen(()=>openMismatchView());
+$('miImport').onclick  = ()=> closeThen(()=>openImportModal());
+$('miGemini').onclick  = ()=> closeThen(()=>openGeminiModal());
+$('miLock').onclick    = ()=>{ history.back(); setUnlocked(false); flashStatus('Editing locked'); };
+
+// drawer: two extra admin shortcuts
+(function(){
+  const d = $('categoryDrawer'), anchor = $('todayPickNavItem');
+  const mk = (id, label, fn)=>{
+    const el = document.createElement('div');
+    el.className = 'drawer-item adm'; el.id = id; el.style.cursor = 'pointer';
+    el.innerHTML = '<span>'+label+'</span>';
+    el.onclick = ()=>{ _closeDrawer(); setTimeout(fn, 60); };
+    d.insertBefore(el, anchor.nextSibling);
+  };
+  mk('dupNavItem', '🧹 Find duplicates', ()=>openFindDup());
+  mk('batchNavItem', '📚 Add songs from photos', ()=>openBatch('photos'));
+})();
+
+// ---------- desktop top bar ----------
+(function(){
+  const img = document.querySelector('#brandLogo img');
+  if(img) $('tbLogoImg').src = img.src;
+  $('tbLogo').addEventListener('click', ()=>$('brandLogo').click());
+  $('tbVideos').onclick  = ()=>$('videosNavItem').click();
+  $('tbLetters').onclick = ()=>$('lettersNavItem').click();
+  $('tbFav').onclick     = ()=>{ setFavOnly(!showFavOnly); render(); };
+  $('tbRoman').onclick   = ()=>$('listTranslitToggle').click();
+  $('tbDark').onclick    = ()=>$('darkModeToggle').click();
+  $('tbAdd').onclick     = ()=>openModal(null);
+  $('tbMore').onclick    = openMore;
+})();
+
+// ---------- reading screen bar + swipe (phones) ----------
+$('rbPrev').onclick = ()=>openDetailRelative(-1);
+$('rbNext').onclick = ()=>openDetailRelative(1);
+$('rbMinus').onclick = ()=>$('fontMinus').click();
+$('rbPlus').onclick = ()=>$('fontPlus').click();
+$('rbFav').onclick = ()=>$('detailFavBtn').click();
+$('rbPresent').onclick = ()=>$('presentBtn').click();
+(function(){
+  const body = document.querySelector('#detailView .detail-body');
+  let x0=0,y0=0,t0=0;
+  body.addEventListener('touchstart', e=>{ const t=e.touches[0]; x0=t.clientX; y0=t.clientY; t0=Date.now(); }, {passive:true});
+  body.addEventListener('touchend', e=>{
+    if(isDesktop()) return;
+    const t=e.changedTouches[0], dx=t.clientX-x0, dy=t.clientY-y0;
+    if(Date.now()-t0>700 || Math.abs(dx)<80 || Math.abs(dy)>Math.abs(dx)*0.45) return;
+    if(String(window.getSelection&&window.getSelection())) return;
+    openDetailRelative(dx<0 ? 1 : -1);
+  }, {passive:true});
+})();
+
+// ================= duplicate detection =================
+function _nrm(t){ return (t||'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}\p{M}\s]/gu,' ').replace(/\s+/g,' ').trim(); }
+function isChordLine(line){
+  const toks = line.trim().split(/\s+/).filter(Boolean);
+  return toks.length>0 && toks.every(t=>/^[A-G][#b]?(m|maj|min|sus|dim|aug|add)?\d*(\/[A-G][#b]?)?$/.test(t));
+}
+function songSig(title, lyrics){
+  const lines = (lyrics||'').replace(/\r/g,'').split('\n').filter(l=>l.trim() && !isChordLine(l));
+  const words = _nrm(lines.join(' ')).split(' ').filter(Boolean);
+  return { t:_nrm(title), first:_nrm(lines[0]||''), words:new Set(words.slice(0,80)) };
+}
+function dupScore(a, b){
+  if(a.t.length>=3 && a.t!=='untitled song' && a.t===b.t) return 1;
+  if(a.first.length>=8 && a.first===b.first) return 0.95;
+  if(a.words.size>=8 && b.words.size>=8){
+    let inter=0; a.words.forEach(w=>{ if(b.words.has(w)) inter++; });
+    const j = inter/(a.words.size+b.words.size-inter);
+    if(j>=0.7) return j;
+  }
+  return 0;
+}
+function findDuplicate(c, excludeId){
+  const sig = songSig(c.title, c.lyrics);
+  let best=null, bs=0;
+  songs.forEach(s=>{
+    if(s.id===excludeId) return;
+    const sc = dupScore(sig, songSig(s.title, s.lyrics));
+    if(sc>bs){ bs=sc; best=s; }
+  });
+  return best;
+}
+function applyReplace(ex, inc){
+  ex.lyrics = inc.lyrics;
+  if(inc.language) ex.language = inc.language;
+  delete ex.translitLyrics;
+}
+function previewLines(txt, n){
+  return (txt||'').split('\n').filter(l=>l.trim() && !isChordLine(l)).slice(0,n).join('\n');
+}
+
+const dupOverlay = $('dupOverlay');
+let dupResolve = null, dupChoice = null;
+function askDuplicate(ex, inc, allowOpen){
+  return new Promise(res=>{
+    dupResolve = res; dupChoice = null;
+    $('dupExisting').innerHTML = `<h4>Already in the songbook</h4><b>${ex.fixedNumber?('#'+ex.fixedNumber+' '):''}${escapeHtml(ex.title)}</b><pre>${escapeHtml(previewLines(ex.lyrics,4))}</pre>`;
+    $('dupIncoming').innerHTML = `<h4>The new one</h4><b>${escapeHtml(inc.title||'(no title)')}</b><pre>${escapeHtml(previewLines(inc.lyrics,4))}</pre>`;
+    $('dupOpenBtn').style.display = allowOpen ? '' : 'none';
+    $('dupSkipBtn').textContent = allowOpen ? 'Cancel' : 'Skip this song';
+    showSheet(dupOverlay, 'dup');
+  });
+}
+function _closeDup(){
+  dupOverlay.classList.remove('show');
+  const r = dupResolve; dupResolve = null;
+  if(r) r(dupChoice || 'skip');
+}
+[['dupOpenBtn','open'],['dupReplaceBtn','replace'],['dupAddBtn','add'],['dupSkipBtn','skip']].forEach(([id,ch])=>{
+  $(id).onclick = ()=>{ dupChoice = ch; history.back(); };
+});
+
+// typed add: check before saving
+(function(){
+  const orig = $('saveBtn').onclick;
+  $('saveBtn').onclick = async function(ev){
+    if(!editingId){
+      const title = $('inpTitle').value.trim(), lyrics = $('inpLyrics').value;
+      if(title){
+        const inc = { title, lyrics, language:$('inpLanguage').value };
+        const d = findDuplicate(inc);
+        if(d){
+          const ch = await askDuplicate(d, inc, true);
+          if(ch==='skip') return;
+          if(ch==='open'){ history.back(); setTimeout(()=>openDetail(d.id), 320); return; }
+          if(ch==='replace'){
+            applyReplace(d, inc); await saveSongs(); history.back();
+            setTimeout(()=>{ render(); openDetail(d.id); flashStatus('Lyrics replaced in the existing song.'); }, 320);
+            return;
+          }
+        }
+      }
+    }
+    return orig.call(this, ev);
+  };
+})();
+
+// ================= add many songs (photos or pasted text) =================
+const batchOverlay = $('batchOverlay');
+let batchBusy = false, batchCancel = false, batchMode = 'photos';
+function setBatchMode(m){
+  batchMode = m;
+  $('bTabPhotos').classList.toggle('on', m==='photos');
+  $('bTabPaste').classList.toggle('on', m==='paste');
+  $('bPhotos').style.display = m==='photos' ? '' : 'none';
+  $('bPasteBox').style.display = m==='paste' ? '' : 'none';
+}
+function openBatch(mode){
+  setBatchMode(mode||'photos');
+  $('bLog').innerHTML=''; $('bLog').style.display='none'; $('bStatus').textContent=''; $('bStatus').classList.remove('warn');
+  batchCancel = false;
+  showSheet(batchOverlay, 'batch');
+}
+function _closeBatch(){ batchOverlay.classList.remove('show'); if(batchBusy) batchCancel = true; }
+regOverlay(batchOverlay, _closeBatch);
+$('bTabPhotos').onclick = ()=>{ if(!batchBusy) setBatchMode('photos'); };
+$('bTabPaste').onclick = ()=>{ if(!batchBusy) setBatchMode('paste'); };
+$('bCloseBtn').onclick = ()=>history.back();
+$('photoBatchBtn').onclick = ()=>openBatch('photos');
+$('bPickBtn').onclick = ()=>$('bInp').click();
+$('bCamBtn').onclick = ()=>$('bCam').click();
+['bInp','bCam'].forEach(id=>$(id).addEventListener('change', e=>{ const fl=[...e.target.files]; e.target.value=''; runBatchPhotos(fl); }));
+
+function bLog(text, bad){
+  const log = $('bLog'); log.style.display='block';
+  const d = document.createElement('div'); d.textContent = text; if(bad) d.className='bad';
+  log.appendChild(d); log.scrollTop = log.scrollHeight;
+}
+function bStatus(t, warn){ $('bStatus').textContent = t||''; $('bStatus').classList.toggle('warn', !!warn); }
+function setBatchBusy(b){
+  batchBusy = b;
+  ['bPickBtn','bCamBtn','bPasteGo'].forEach(id=>$(id).disabled = b);
+}
+
+async function readSongsFromImage(file){
+  const cats = getCategoryList().slice(0,40).join(', ') || 'Worship, Hymn';
+  const parts = [{ inline_data:{ mime_type:'image/jpeg', data: await fileToJpegB64(file) } }, { text:
+`This picture is a page from a church songbook (paper, book or screen). It may hold ONE song or SEVERAL songs.
+Reply with ONLY a JSON object: {"songs":[{"title":"...","language":"English or Hindi or Kannada or Telugu","category":"best match from: ${cats} (or General)","lyrics":"full lyrics"}]}
+Rules:
+- Copy the lyrics exactly as printed, in the ORIGINAL script. Do NOT translate and do NOT romanize.
+- Keep line breaks. Put a blank line between verses and the chorus. Use \\n for line breaks inside the JSON string.
+- If chords are printed above lines, keep them on their own line above the lyric line.
+- Leave out page numbers, headers, copyright lines and anything that is not part of a song.
+- If a title is not visible, use the first line of that song as its title.
+- If a song is cut off at the page edge, include only what is visible.
+- If there are no song lyrics at all, reply {"songs":[],"error":"short reason"}.` }];
+  const g = await geminiCall(parts, {json:true, temperature:0.1});
+  const j = geminiJson(g.text);
+  if(!j) throw new Error('Gemini answered in an unexpected way.');
+  const list = Array.isArray(j.songs) ? j.songs : [];
+  if(!list.length) throw new Error(j.error || 'No song lyrics found in this picture.');
+  return list.map(s=>({ title:String(s.title||'').trim(), category:String(s.category||'').trim(), language:String(s.language||''), lyrics:String(s.lyrics||'').replace(/\r/g,'').trim() })).filter(s=>s.lyrics);
+}
+
+async function ingestSongs(list, tick){
+  const out = {added:0, replaced:0, skipped:0};
+  for(const it of list){
+    const inc = { title:(it.title||'').trim(), lyrics:(it.lyrics||'').replace(/\r/g,'').trim(), category:(it.category||'').trim()||'General', language:it.language };
+    if(!inc.lyrics && !inc.title) continue;
+    if(!inc.title) inc.title = (previewLines(inc.lyrics,1) || 'Untitled song').slice(0,60);
+    if(!['English','Hindi','Kannada','Telugu'].includes(inc.language)) inc.language = detectLanguage(inc.title+' '+inc.lyrics);
+    const d = findDuplicate(inc);
+    let ch = 'add';
+    if(d) ch = await askDuplicate(d, inc, false);
+    if(ch==='skip'){ out.skipped++; tick && tick(inc, 'skipped'); continue; }
+    if(ch==='replace'){ applyReplace(d, inc); out.replaced++; }
+    else{
+      songs.push({ id:uid(), title:inc.title, category:inc.category, lyrics:inc.lyrics, language:inc.language, fixedNumber:nextFixedNumber(), createdAt:Date.now() });
+      out.added++;
+    }
+    await saveSongs();
+    tick && tick(inc, ch);
+    if(batchCancel) break;
+  }
+  render();
+  return out;
+}
+
+function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+async function runBatchPhotos(files){
+  files = files.filter(f=>/^image\//.test(f.type) || /\.(jpe?g|png|webp|heic)$/i.test(f.name||''));
+  if(!files.length || batchBusy) return;
+  if(!geminiKey){ bStatus('Add the Gemini key first (one time), then choose the photos again.', true); closeThen(()=>openGeminiModal()); return; }
+  const one = $('bOne').checked;
+  const jobs = one ? [files] : files.map(f=>[f]);
+  const tot = {added:0, replaced:0, skipped:0, failed:0};
+  setBatchBusy(true); batchCancel = false;
+  for(let i=0; i<jobs.length; i++){
+    if(batchCancel) break;
+    bStatus(`Reading ${one?'the photos':('photo '+(i+1)+' of '+jobs.length)}…`);
+    let list = null, lastErr = null;
+    for(let attempt=0; attempt<2 && !list; attempt++){
+      try{ list = one ? [await readSongFromPhotos(jobs[i])] : await readSongsFromImage(jobs[i][0]); }
+      catch(e){ lastErr = e; if(/limit|429|busy|overloaded/i.test(e.message||'') && attempt===0) await sleep(6000); else break; }
+    }
+    if(!list){ tot.failed++; bLog(`Photo ${i+1}: ${lastErr ? lastErr.message : 'could not be read'}`, true); continue; }
+    const r = await ingestSongs(list, (inc, ch)=>{
+      bLog((ch==='add' ? '✅ Added: ' : ch==='replace' ? '♻️ Replaced lyrics: ' : '⏭ Skipped: ') + inc.title);
+    });
+    tot.added += r.added; tot.replaced += r.replaced; tot.skipped += r.skipped;
+  }
+  setBatchBusy(false);
+  bStatus(`Done. ${tot.added} added` + (tot.replaced?`, ${tot.replaced} replaced`:'') + (tot.skipped?`, ${tot.skipped} skipped`:'') + (tot.failed?`, ${tot.failed} could not be read`:'') + '.', tot.failed>0 && !tot.added);
+}
+
+function parsePasted(text){
+  return text.replace(/\r/g,'').split(/^\s*-{3,}\s*$/m).map(b=>b.trim()).filter(Boolean).map(b=>{
+    const lines = b.split('\n');
+    let title = lines.shift().replace(/^\s*title\s*:\s*/i,'').trim();
+    let category = '';
+    if(lines.length && /^\s*category\s*:/i.test(lines[0])) category = lines.shift().replace(/^\s*category\s*:\s*/i,'').trim();
+    return { title, category, lyrics: lines.join('\n').replace(/^\n+/,'').trim() };
+  }).filter(s=>s.title && s.lyrics);
+}
+$('bPasteGo').onclick = async ()=>{
+  const list = parsePasted($('bText').value);
+  if(!list.length){ bStatus('Nothing to add yet. Put the title on the first line, the lyrics below it, and a line with --- between songs.', true); return; }
+  setBatchBusy(true); batchCancel = false; $('bLog').innerHTML='';
+  const r = await ingestSongs(list, (inc,ch)=>bLog((ch==='add'?'✅ Added: ':ch==='replace'?'♻️ Replaced lyrics: ':'⏭ Skipped: ')+inc.title));
+  setBatchBusy(false);
+  bStatus(`Done. ${r.added} added` + (r.replaced?`, ${r.replaced} replaced`:'') + (r.skipped?`, ${r.skipped} skipped`:'') + '.');
+  if(r.added) $('bText').value = '';
+};
+// the add box shows "Many songs" only when adding
+(function(){
+  const o = openModal;
+  openModal = function(editId){ o(editId); $('photoBatchBtn').style.display = editId ? 'none' : ''; };
+})();
+
+// ================= find duplicates (admin cleanup) =================
+const fdOverlay = $('fdOverlay');
+let fdIgnore = new Set(); try{ fdIgnore = new Set(JSON.parse(localStorage.getItem('pbIgnoredDups')||'[]')); }catch(e){}
+function fdKey(a,b){ return [a.id,b.id].sort().join('|'); }
+function computeDupPairs(){
+  const sigs = songs.map(s=>({s, g:songSig(s.title, s.lyrics)}));
+  const pairs = [];
+  for(let i=0;i<sigs.length;i++) for(let j=i+1;j<sigs.length;j++){
+    const sc = dupScore(sigs[i].g, sigs[j].g);
+    if(sc>0 && !fdIgnore.has(fdKey(sigs[i].s, sigs[j].s))) pairs.push({a:sigs[i].s, b:sigs[j].s, sc});
+  }
+  return pairs.sort((x,y)=>y.sc-x.sc);
+}
+function songTags(s){ return [s.chords?'🎸 chords':'', s.youtubeUrl?'▶ video':'', s.audioUrl?'🔊 audio':'', s.translitLyrics?'Aa romanized':''].filter(Boolean).join(' · ') || 'no extras'; }
+function renderFindDup(){
+  const pairs = computeDupPairs();
+  const box = $('fdList');
+  if(!pairs.length){ box.innerHTML = '<div style="padding:14px;color:var(--ink-soft);">No duplicates found. 🎉</div>'; $('fdCount').textContent = ''; return; }
+  $('fdCount').textContent = pairs.length + ' possible duplicate' + (pairs.length===1?'':'s');
+  box.innerHTML = '';
+  pairs.slice(0,40).forEach(p=>{
+    const card = document.createElement('div'); card.className = 'fd-pair';
+    const side = (s,l)=>`<div class="dup-card"><h4>${l}</h4><b>${s.fixedNumber?('#'+s.fixedNumber+' '):''}${escapeHtml(s.title)}</b><div class="fd-tags">${escapeHtml(s.language||'')} · ${escapeHtml(songTags(s))}</div><pre>${escapeHtml(previewLines(s.lyrics,3))}</pre></div>`;
+    card.innerHTML = `<div class="dup-cols">${side(p.a,'A')}${side(p.b,'B')}</div><div class="row"><button class="btn primary" data-k="a">Keep A</button><button class="btn primary" data-k="b">Keep B</button><button class="btn" data-k="n">Not a duplicate</button></div>`;
+    card.querySelectorAll('button').forEach(btn=>btn.onclick = async ()=>{
+      const k = btn.dataset.k;
+      if(k==='n'){ fdIgnore.add(fdKey(p.a,p.b)); try{ localStorage.setItem('pbIgnoredDups', JSON.stringify([...fdIgnore])); }catch(e){} }
+      else{ const keep = k==='a'?p.a:p.b, drop = k==='a'?p.b:p.a; mergeInto(keep, drop); await saveSongs(); flashStatus('Kept "'+keep.title+'". Chords, video and audio were merged in.'); }
+      renderFindDup(); render();
+    });
+    box.appendChild(card);
+  });
+}
+function mergeInto(keep, drop){
+  ['chords','chordsSource','chordsKey','youtubeUrl','audioUrl','audioPath','translitTitle','translitLyrics'].forEach(k=>{
+    if(keep[k]==null && drop[k]!=null) keep[k] = drop[k];
+  });
+  if(!keep.lyrics && drop.lyrics) keep.lyrics = drop.lyrics;
+  try{ if(isFavorite(drop.id) && !isFavorite(keep.id)) toggleFavorite(keep.id); }catch(e){}
+  const ids = todaysIds();
+  songs = songs.filter(x=>x.id!==drop.id);
+  if(ids.includes(drop.id)) writeTodays(ids.map(i=>i===drop.id?keep.id:i).filter((v,i,a)=>a.indexOf(v)===i));
+}
+function openFindDup(){ renderFindDup(); showSheet(fdOverlay, 'finddup'); }
+function _closeFindDup(){ fdOverlay.classList.remove('show'); }
+regOverlay(fdOverlay, _closeFindDup);
+$('fdCloseBtn').onclick = ()=>history.back();
+fdOverlay.addEventListener('click', e=>{ if(e.target===fdOverlay) history.back(); });
+
+// ================= presenter themes =================
+const THEMES = [
+  {id:'gold',    name:'Soft Gold', sw:'linear-gradient(135deg,#FFFDF8,#EEC980)', bg:'linear-gradient(135deg,#FFFDF8,#FBF3E4)', fg:'#1A1A1A', dark:false},
+  {id:'sunrise', name:'Sunrise',   sw:'linear-gradient(180deg,#FFF1DC,#FFB48A)', bg:'linear-gradient(180deg,#FFF6E8,#FFC9A8)', fg:'#4A2410', dark:false},
+  {id:'ocean',   name:'Ocean',     sw:'linear-gradient(180deg,#EAF8FD,#6DB7DA)', bg:'linear-gradient(180deg,#EAF8FD,#8FCDE6)', fg:'#0B3550', dark:false},
+  {id:'forest',  name:'Forest',    sw:'linear-gradient(180deg,#F4FAEC,#9CCB7C)', bg:'linear-gradient(180deg,#F4FAEC,#C3E0AB)', fg:'#1F3A1F', dark:false},
+  {id:'night',   name:'Night',     sw:'linear-gradient(160deg,#0A0E2E,#2D1B63)', bg:'linear-gradient(160deg,#0A0E2E,#2D1B63)', fg:'#FFF6EA', dark:true},
+  {id:'ember',   name:'Ember',     sw:'linear-gradient(0deg,#6A1018,#1A060C)',   bg:'linear-gradient(0deg,#4A0F14,#1A060C)',   fg:'#FFF3E0', dark:true},
+  {id:'light',   name:'White',     sw:'#FFFFFF',                                 bg:'#FFFFFF', fg:'#1A1A1A', dark:false},
+  {id:'dark',    name:'Black',     sw:'#0B0B0F',                                 bg:'#0B0B0F', fg:'#F2F2F2', dark:true}
+];
+let curTheme = THEMES[0];
+(function(){
+  const bg = $('presenterBg');
+  for(let i=0;i<3;i++) bg.appendChild(document.createElement('s'));
+  for(let i=0;i<24;i++){
+    const b = document.createElement('b');
+    b.style.setProperty('--x', (Math.random()*96+2).toFixed(1));
+    b.style.setProperty('--y', (Math.random()*92+2).toFixed(1));
+    b.style.setProperty('--dx', ((Math.random()-.5)*80).toFixed(0)+'px');
+    b.style.animationDelay = (-Math.random()*9).toFixed(2)+'s';
+    b.style.animationDuration = (6+Math.random()*7).toFixed(1)+'s';
+    bg.appendChild(b);
+  }
+  const box = $('presenterThemes');
+  THEMES.forEach(t=>{
+    const d = document.createElement('div'); d.className='pth'; d.style.background=t.sw; d.dataset.id=t.id; d.title=t.name;
+    d.innerHTML = '<em>'+t.name+'</em>';
+    d.onclick = ()=>{ applyTheme(t.id, true); };
+    box.appendChild(d);
+  });
+  let saved = null; try{ saved = localStorage.getItem('presenterTheme'); }catch(e){}
+  applyTheme(saved || 'gold', false);
+  $('presenterThemeBtn').onclick = ()=>box.classList.toggle('show');
+  $('presenterBgToggle').title = 'Moving background on or off (colours stay)';
+})();
+function applyTheme(id, save){
+  const t = THEMES.find(x=>x.id===id) || THEMES[0];
+  curTheme = t;
+  THEMES.forEach(x=>presenterOverlay.classList.remove('theme-'+x.id));
+  presenterOverlay.classList.add('theme-'+t.id);
+  presenterOverlay.classList.toggle('pdark', t.dark);
+  document.querySelectorAll('.pth').forEach(el=>el.classList.toggle('on', el.dataset.id===t.id));
+  if(save){ try{ localStorage.setItem('presenterTheme', t.id); }catch(e){} sendCastUpdate(); }
+}
+
+// ================= listen and follow the open song =================
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+const LANG_CODE = {English:'en-IN', Hindi:'hi-IN', Telugu:'te-IN', Kannada:'kn-IN'};
+let rec = null, listening = false, lastMove = 0, gramsFor = null, pageGrams = [], restartTimes = [];
+function trigramsOf(s){
+  const t = _nrm(s).replace(/\s+/g,'');
+  const set = new Set(); for(let i=0;i+3<=t.length;i++) set.add(t.slice(i,i+3));
+  return set;
+}
+function ensureGrams(){
+  if(gramsFor!==presenterPages){
+    gramsFor = presenterPages;
+    pageGrams = presenterPages.map(p=>trigramsOf(p.split('\n').filter(l=>!isChordLine(l)).join(' ')));
+  }
+}
+function followHeard(text){
+  ensureGrams();
+  const win = _nrm(text).split(' ').filter(Boolean).slice(-9).join(' ');
+  const T = trigramsOf(win);
+  if(T.size < 8 || pageGrams.length < 2) return;
+  const scores = pageGrams.map(P=>{ let n=0; T.forEach(g=>{ if(P.has(g)) n++; }); return n/T.size; });
+  const best = Math.max(...scores);
+  if(best < 0.55) return;
+  let pick = -1, bd = 1e9;
+  scores.forEach((s,i)=>{
+    if(s >= best-0.04){
+      const d = i>=presenterIndex ? i-presenterIndex : (presenterIndex-i)+0.5;
+      if(d<bd){ bd=d; pick=i; }
+    }
+  });
+  if(pick<0 || pick===presenterIndex) return;
+  if(scores[presenterIndex] >= best-0.1) return;        // current page is nearly as good: stay
+  if(Date.now()-lastMove < 1200) return;
+  lastMove = Date.now();
+  presenterIndex = pick; showPresenterPage();
+}
+function pill(t){ const p=$('listenPill'); p.textContent=t||''; p.classList.toggle('show', !!t); }
+function startListening(){
+  if(!SR){ flashStatus('This browser cannot listen. Try Chrome on Android or on a computer.'); return; }
+  const s = songs.find(x=>x.id===currentSongId);
+  const lang = LANG_CODE[(s&&s.language)||'English'] || 'en-IN';
+  rec = new SR(); rec.lang = lang; rec.continuous = true; rec.interimResults = true;
+  rec.onresult = e=>{
+    let txt=''; for(let i=Math.max(0,e.results.length-3); i<e.results.length; i++) txt += ' ' + e.results[i][0].transcript;
+    pill('🎤 Heard: ' + txt.trim().split(/\s+/).slice(-8).join(' '));
+    followHeard(txt);
+  };
+  rec.onerror = e=>{
+    if(e.error==='not-allowed' || e.error==='service-not-allowed'){ stopListening(); pill('The microphone is blocked. Allow it in the browser settings and try again.'); }
+    else if(e.error==='network'){ stopListening(); pill('Listening needs an internet connection.'); }
+  };
+  rec.onend = ()=>{
+    if(!listening) return;
+    const now = Date.now(); restartTimes = restartTimes.filter(t=>now-t<4000); restartTimes.push(now);
+    if(restartTimes.length>6){ stopListening(); pill('Listening stopped. Tap the microphone to try again.'); return; }
+    setTimeout(()=>{ if(listening){ try{ rec.start(); }catch(_){} } }, 250);
+  };
+  listening = true; restartTimes = [];
+  $('presenterListenBtn').classList.add('on');
+  pill('🎤 Listening (' + lang + ')…');
+  try{ rec.start(); }catch(_){}
+}
+function stopListening(){
+  listening = false;
+  try{ rec && rec.stop(); }catch(_){}
+  $('presenterListenBtn').classList.remove('on');
+  pill('');
+}
+$('presenterListenBtn').onclick = ()=>{ listening ? stopListening() : startListening(); };
+(function(){
+  const cp = _closePresenter;
+  _closePresenter = function(){ stopListening(); $('presenterThemes').classList.remove('show'); cp(); };
+  const op = openPresenter;
+  openPresenter = function(){ gramsFor = null; op(); };
+  $('presentBtn').onclick = openPresenter;
+})();
+
+// the duplicate question always sits on top of the other boxes
+regOverlay(dupOverlay, _closeDup);
+
+// ---------- startup ----------
+v24AfterRender();
 
 </script>
 </body>

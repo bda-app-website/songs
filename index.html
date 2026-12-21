@@ -2999,6 +2999,7 @@ document.getElementById('chordsFindBtn').onclick = async ()=>{
     // ask several Gemini models at once and keep the best chord sheet
     const cmodels = await chordModels();
     const results = await Promise.allSettled(cmodels.map(m=>geminiCall(cparts, {search:true, signal: chordsAbort.signal, only:[m]})));
+    let noWeb = false;
     let best = null, answered = 0, firstErr = null, tried = cmodels.length;
     results.forEach(r=>{
       if(r.status!=='fulfilled'){ if(!firstErr) firstErr = r.reason; return; }
@@ -3009,7 +3010,14 @@ document.getElementById('chordsFindBtn').onclick = async ()=>{
     });
     if(!answered){
       // none of the chosen models could answer: fall back to the normal one-by-one list
-      const g = await geminiCall(cparts, {search:true, signal: chordsAbort.signal});
+      let g;
+      try{ g = await geminiCall(cparts, {search:true, signal: chordsAbort.signal}); }
+      catch(e){
+        if(e.name==='AbortError' || !/limit/i.test(e.message||'')) throw e;
+        // web search quota is separate and often smaller: try again without it, from the model's own knowledge
+        setChordsStatus('Web search is at its limit. Trying without the web…');
+        g = await geminiCall(cparts, {signal: chordsAbort.signal}); noWeb = true;
+      }
       best = parseChordsReply(g.text); best.model = g.model; tried = 1;
     }
     const data = best;
@@ -3019,7 +3027,8 @@ document.getElementById('chordsFindBtn').onclick = async ()=>{
       document.getElementById('inpChords').value = data.chords;
       document.getElementById('inpChordsSource').value = data.sourceUrl || '';
       if(data.key) document.getElementById('inpChordsKey').value = data.key;
-      setChordsStatus('Found (best of ' + answered + ' Gemini model' + (answered===1?'':'s') + (data.model ? ', ' + data.model : '') + '). This came from the web, so check it against the song before saving.' + (data.note ? ' ' + data.note : ''));
+      if(noWeb) setChordsStatus('Found, but WITHOUT web search (' + data.model + '). The web search limit was reached, so these chords come from Gemini’s own memory and may be wrong. Check them carefully.');
+      else setChordsStatus('Found (best of ' + answered + ' Gemini model' + (answered===1?'':'s') + (data.model ? ', ' + data.model : '') + '). This came from the web, so check it against the song before saving.' + (data.note ? ' ' + data.note : ''));
     }
   }catch(e){
     setChordsStatus(e.name==='AbortError' ? 'Search took too long or was cancelled.' : ('Could not search: ' + e.message), true);
@@ -3490,7 +3499,7 @@ async function geminiCall(parts, opts){
   const fresh = models.filter(m=>!(geminiCooldown[m] > nowT));
   if(fresh.length) models = fresh.concat(models.filter(m=>!fresh.includes(m)));   // limited ones go last, still tried if all are limited
   if(opts.only && opts.only.length) models = opts.only.slice();
-  let limitHits = 0;
+  let limitHits = 0, limitMsg = '';
   const body = { contents:[{role:'user', parts}], generationConfig:{ temperature: opts.temperature!=null ? opts.temperature : 0.2 } };
   if(opts.json) body.generationConfig.responseMimeType = 'application/json';
   if(opts.search) body.tools = [{ google_search:{} }];
@@ -3517,7 +3526,7 @@ async function geminiCall(parts, opts){
     if(r.status===404 || (r.status===400 && /model|not found|not supported/i.test(msg) && !/API key/i.test(msg))){ lastErr = new Error('Model '+m+' is not available. '+msg); continue; }
     if(r.status===400 && /API key/i.test(msg)) throw new Error('The Gemini key is not valid. Check it in Gemini settings.');
     if(r.status===403) throw new Error('Gemini refused the request. The key may be locked to a different website, or the Generative Language API is not turned on for it.');
-    if(r.status===429){ limitHits++; geminiCooldown[m] = Date.now() + 60000; lastErr = new Error('Every Gemini model has reached its limit for now. Wait a minute and try again, or try a different key.'); continue; }
+    if(r.status===429){ limitHits++; geminiCooldown[m] = Date.now() + 60000; if(!limitMsg) limitMsg = String(msg).replace(/\s+/g,' ').slice(0,170); lastErr = new Error('Every Gemini model has reached its limit for now. Wait a minute and try again, or try a different key. Google says: ' + limitMsg); continue; }
     if(r.status===503 || r.status===500 || r.status===502 || r.status===504){ lastErr = new Error('Gemini is busy. '+msg); continue; }
     throw new Error('Gemini error: '+msg);
   }

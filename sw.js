@@ -1,7 +1,7 @@
 // Songbook service worker: keeps the app opening when the connection is poor.
 // Pages and files are fetched fresh when online (so updates arrive at once)
 // and served from the saved copy when offline. Songs live in Firebase, not here.
-const VERSION = 'songs-v26';
+const VERSION = 'songs-v27';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {

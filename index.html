@@ -1124,7 +1124,7 @@ body{font-family:var(--font);letter-spacing:-.005em;}
     <span>⬇️ Install app</span>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
-  <div class="drawer-foot">Prarthana Bhavan Songbook &middot; v26</div>
+  <div class="drawer-foot">Prarthana Bhavan Songbook &middot; v27</div>
 </div>
 
 
@@ -1281,6 +1281,12 @@ body{font-family:var(--font);letter-spacing:-.005em;}
     <h2>Chords</h2>
     <div style="font-size:13.5px;color:var(--ink-soft);margin:-8px 0 12px;" id="chordsModalSong"></div>
     <button class="btn primary" id="chordsFindBtn" style="width:100%;">🔎 Find chords on the web</button>
+    <button class="btn" id="chordsGoogleBtn" style="width:100%;margin-top:8px;">Open Google for this song</button>
+    <div class="field" style="margin-top:12px;">
+      <label>Found a page on Google? Paste its link here</label>
+      <input type="text" id="inpChordsLink" placeholder="https://..." inputmode="url">
+      <button class="btn" id="chordsLinkBtn" style="width:100%;margin-top:8px;">Read chords from this page</button>
+    </div>
     <div class="chords-status" id="chordsStatus"></div>
     <div class="field">
       <label>Chord sheet (chords on their own line above the lyrics)</label>
@@ -2990,6 +2996,7 @@ function openChordsModal(id){
   document.getElementById('inpChords').value = s.chords || '';
   document.getElementById('inpChordsSource').value = s.chordsSource || '';
   document.getElementById('inpChordsKey').value = s.chordsKey || '';
+  document.getElementById('inpChordsLink').value = '';
   document.getElementById('chordsRemoveBtn').style.display = s.chords ? '' : 'none';
   setChordsStatus('');
   chordsModalOverlay.classList.add('show');
@@ -3029,7 +3036,7 @@ document.getElementById('chordsFindBtn').onclick = async ()=>{
     const romanTitle = TRANSLITERATABLE.includes(s.language)
       ? (s.translitTitle != null ? s.translitTitle : romanizeTitleCase(s.title, s.language))
       : s.title;
-    const cparts = [{text: buildChordsPrompt({title:s.title, romanTitle, language:s.language||'', lyrics: roman.slice(0,600)})}];
+    const cparts = [{text: buildChordsPrompt({title:s.title, romanTitle, language:s.language||'', lyrics: roman.slice(0,600), nativeLines: String(s.lyrics||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).join(' / ')})}];
     // one model at a time: if a model is busy, or finds no chords, the next one is tried automatically
     let noWeb = false, best = null, answered = 0, tried = [];
     const onSt = t=>setChordsStatus(t);
@@ -3068,6 +3075,51 @@ document.getElementById('chordsFindBtn').onclick = async ()=>{
     chordsAbort = null;
     btn.disabled = false;
   }
+};
+
+document.getElementById('chordsGoogleBtn').onclick = ()=>{
+  const s = songs.find(x=>x.id===chordsEditingId); if(!s) return;
+  const q = s.title + ' ' + (s.language && s.language!=='English' ? s.language + ' ' : '') + 'chords';
+  window.open('https://www.google.com/search?q=' + encodeURIComponent(q), '_blank', 'noopener');
+};
+document.getElementById('chordsLinkBtn').onclick = async ()=>{
+  const s = songs.find(x=>x.id===chordsEditingId); if(!s) return;
+  const url = document.getElementById('inpChordsLink').value.trim();
+  if(!/^https?:\/\/\S+$/i.test(url)){ setChordsStatus('Paste the full page link, starting with https://', true); return; }
+  if(!geminiKey){ setChordsStatus('Add the Gemini key first (one time), then tap again.', true); openGeminiModal(); return; }
+  const existing = document.getElementById('inpChords').value.trim();
+  if(existing && !confirm('Replace the chords already in the box with this page?')) return;
+  const btn = document.getElementById('chordsLinkBtn'); btn.disabled = true;
+  setChordsStatus('Reading the page…');
+  chordsAbort = new AbortController();
+  const timer = setTimeout(()=>{ try{ chordsAbort.abort(); }catch(e){} }, 120000);
+  try{
+    const prompt = `Open this web page and copy out the guitar/keyboard CHORD SHEET for the song below.
+
+Page: ${url}
+Song title: ${s.title}
+Language: ${s.language||'unknown'}
+First lines in the original script: ${String(s.lyrics||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,3).join(' / ')}
+
+Rules:
+- Use only what is on that page. NEVER invent or guess chords. If the page has no chords for this song (for example it is a video, an image, or needs a login), answer not found and say why in note.
+- Write the lyrics in ROMANIZED (English letters), even if the page is in Hindi, Kannada, Telugu or another script.
+- Output a chord line, then the lyric line directly under it, chords above the syllable where they change, aligned with spaces. Blank line between verses and the chorus. No commentary inside the sheet.
+
+Reply with ONLY a JSON object, no markdown fences, no other text:
+{"found": true or false, "key": "original key such as G or Am, or empty", "sourceUrl": "${url}", "chords": "the full chord sheet text with \\n for line breaks, or empty", "note": "one short sentence"}`;
+    const g = await geminiCall([{text:prompt}], {urlContext:true, signal: chordsAbort.signal, onStatus: t=>setChordsStatus(t)});
+    const d = parseChordsReply(g.text);
+    if(!d.found){ setChordsStatus('No chords found on that page. ' + (d.note||'') + ' Try another page, or paste the chords by hand.', true); }
+    else{
+      document.getElementById('inpChords').value = d.chords;
+      document.getElementById('inpChordsSource').value = d.sourceUrl || url;
+      if(d.key) document.getElementById('inpChordsKey').value = d.key;
+      setChordsStatus('Read from the page (' + g.model + '). Check it against the song before saving.' + (d.note ? ' ' + d.note : ''));
+    }
+  }catch(e){
+    setChordsStatus(e.name==='AbortError' ? 'Reading took too long or was cancelled.' : ('Could not read the page: ' + e.message), true);
+  }finally{ clearTimeout(timer); chordsAbort = null; btn.disabled = false; }
 };
 
 document.getElementById('chordsSaveBtn').onclick = async ()=>{
@@ -3540,6 +3592,7 @@ async function geminiCall(parts, opts){
   const body = { contents:[{role:'user', parts}], generationConfig:{ temperature: opts.temperature!=null ? opts.temperature : 0.2 } };
   if(opts.json) body.generationConfig.responseMimeType = 'application/json';
   if(opts.search) body.tools = [{ google_search:{} }];
+  if(opts.urlContext) body.tools = [{ url_context:{} }];
   const rounds = opts.only ? 1 : 3;
   let lastErr = null, limitMsg = '';
   for(let round=0; round<rounds; round++){
@@ -3621,17 +3674,18 @@ document.getElementById('geminiTestBtn').onclick = async ()=>{
 };
 
 // ---- Chords by Gemini ----
-function buildChordsPrompt({title, romanTitle, language, lyrics}){
+function buildChordsPrompt({title, romanTitle, language, lyrics, nativeLines}){
   const firstLines = String(lyrics||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).join(' / ');
   return `Find a guitar/keyboard CHORD SHEET (lyrics with chords) for this church song.
 
 Song title: ${title}${romanTitle && romanTitle!==title ? ' (romanized: '+romanTitle+')' : ''}
 Language: ${language||'unknown'}
-First lines (may be in a native script or romanized): ${firstLines||'(not provided)'}
+First lines (romanized, auto-made, spelling may differ from the web): ${firstLines||'(not provided)'}
+First lines in the original script: ${nativeLines||'(same as above)'}
 
 Rules:
-- Search the web for a page that has this exact song with chords. Chord sites in any language are fine. Prefer pages with chords written above the lyrics.
-- Only accept a page that is clearly the SAME song (title AND opening lines match, allowing for spelling or romanization differences). If you are not sure, answer not found. NEVER invent or guess chords.
+- Search the web for a page that has this song with chords. Run several searches: the title in the ORIGINAL script, the romanized title with other common spellings (for example Yesu, Yeshu, Jesu), and the title plus the word chords or the word for chords in that language. Also try YouTube descriptions, PDFs and church or worship-team sites. Chord sites in any language are fine. Prefer pages with chords written above the lyrics.
+- Accept a page when it is clearly the SAME song: the title or the opening lines match, allowing for spelling, script or romanization differences. If the page is a close match but you are not fully sure, still return it and say so in note. If nothing real was found, answer not found. NEVER invent or guess chords.
 - Write the lyrics in ROMANIZED (English letters) form, even if the page or the song is in Hindi, Kannada, Telugu or another language.
 - Output the sheet as plain text: a chord line, then the lyric line directly under it. Keep each chord above the syllable where it changes, using spaces for alignment. Put a blank line between verses and the chorus.
 - Do not add commentary inside the sheet.

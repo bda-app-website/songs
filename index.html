@@ -1124,7 +1124,7 @@ body{font-family:var(--font);letter-spacing:-.005em;}
     <span>⬇️ Install app</span>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
-  <div class="drawer-foot">Prarthana Bhavan Songbook &middot; v27</div>
+  <div class="drawer-foot">Prarthana Bhavan Songbook &middot; v28</div>
 </div>
 
 
@@ -3036,30 +3036,38 @@ document.getElementById('chordsFindBtn').onclick = async ()=>{
     const romanTitle = TRANSLITERATABLE.includes(s.language)
       ? (s.translitTitle != null ? s.translitTitle : romanizeTitleCase(s.title, s.language))
       : s.title;
-    const cparts = [{text: buildChordsPrompt({title:s.title, romanTitle, language:s.language||'', lyrics: roman.slice(0,600), nativeLines: String(s.lyrics||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).join(' / ')})}];
+    const mkParts = stage => [{text: buildChordsPrompt({stage, title:s.title, romanTitle, language:s.language||'', lyrics: roman.slice(0,600), nativeLines: String(s.lyrics||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).join(' / ')})}];
     // one model at a time: if a model is busy, or finds no chords, the next one is tried automatically
-    let noWeb = false, best = null, answered = 0, tried = [];
+    let noWeb = false, best = null, answered = 0, tried = [], partial = null;
     const onSt = t=>setChordsStatus(t);
     for(let k=0; k<3 && !(best && best.found); k++){
       let g;
-      try{ g = await geminiCall(cparts, {search:true, signal: chordsAbort.signal, skip: tried, onStatus: onSt}); }
+      const cparts = mkParts(k===0 ? 'chordu' : 'web');
+      if(k===0) setChordsStatus('Searching ChordU first…');
+      try{ g = await geminiCall(cparts, {search:true, urlContext: k===0, signal: chordsAbort.signal, skip: tried, onStatus: onSt}); }
       catch(e){
         if(e.name==='AbortError') throw e;
         if(k===0 && /limit|busy/i.test(e.message||'')){
           // web search quota is separate and often smaller: try again without it, from the model's own knowledge
           setChordsStatus('Web search is at its limit. Trying without the web…');
-          g = await geminiCall(cparts, {signal: chordsAbort.signal, onStatus: onSt}); noWeb = true;
+          g = await geminiCall(mkParts('web'), {signal: chordsAbort.signal, onStatus: onSt}); noWeb = true;
         }else if(best){ break; }
         else throw e;
       }
       answered++; tried.push(g.model);
       const d = parseChordsReply(g.text); d.model = g.model;
       if(!best || d.found) best = d;
+      if(!d.found && d.chordsUsed && !partial) partial = d;
       if(noWeb) break;
-      if(!d.found) setChordsStatus(g.model + ' found no chords, trying another model…');
+      if(!d.found) setChordsStatus(k===0 ? 'Full sheet not on ChordU. Searching other chord sites and YouTube descriptions…' : g.model + ' found no full sheet, trying another model…');
     }
     const data = best;
-    if(!data.found){
+    if(!data.found && partial){
+      document.getElementById('inpChords').value = 'Key: ' + (partial.key||'?') + '\nChords used: ' + partial.chordsUsed + '\n(Full sheet not found. Place these chords over the lyrics by hand.)';
+      document.getElementById('inpChordsSource').value = partial.sourceUrl || '';
+      if(partial.key) document.getElementById('inpChordsKey').value = partial.key;
+      setChordsStatus('Only the list of chords was found, not the full sheet. It is in the box with the source link. Open the link, or use Read chords from this page, to try for the full sheet.', true);
+    }else if(!data.found){
       setChordsStatus('Nothing found. ' + (data.note||'') + ' You can paste chords by hand instead.', true);
     }else{
       document.getElementById('inpChords').value = data.chords;
@@ -3592,7 +3600,7 @@ async function geminiCall(parts, opts){
   const body = { contents:[{role:'user', parts}], generationConfig:{ temperature: opts.temperature!=null ? opts.temperature : 0.2 } };
   if(opts.json) body.generationConfig.responseMimeType = 'application/json';
   if(opts.search) body.tools = [{ google_search:{} }];
-  if(opts.urlContext) body.tools = [{ url_context:{} }];
+  if(opts.urlContext) body.tools = (body.tools||[]).concat([{ url_context:{} }]);
   const rounds = opts.only ? 1 : 3;
   let lastErr = null, limitMsg = '';
   for(let round=0; round<rounds; round++){
@@ -3674,7 +3682,7 @@ document.getElementById('geminiTestBtn').onclick = async ()=>{
 };
 
 // ---- Chords by Gemini ----
-function buildChordsPrompt({title, romanTitle, language, lyrics, nativeLines}){
+function buildChordsPrompt({title, romanTitle, language, lyrics, nativeLines, stage}){
   const firstLines = String(lyrics||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,4).join(' / ');
   return `Find a guitar/keyboard CHORD SHEET (lyrics with chords) for this church song.
 
@@ -3683,6 +3691,9 @@ Language: ${language||'unknown'}
 First lines (romanized, auto-made, spelling may differ from the web): ${firstLines||'(not provided)'}
 First lines in the original script: ${nativeLines||'(same as above)'}
 
+${stage==='chordu' ? `THIS SEARCH IS ONLY FOR chordu.com. Search for this song on chordu.com first (queries such as: chordu ${romanTitle||title}, chordu ${title}, site:chordu.com with the original-script title, and the YouTube title of the song). ChordU pages are named /chords-tabs--title--id_YOUTUBEID. Open the page that is the same song and read it. If the full chord sheet with lyrics is shown, copy it. If the page only lists the chords used and the key, return found false but fill chordsUsed, key and sourceUrl. Do not use other sites in this search.
+` : `Chordu.com was already tried. Now search ALL OTHER places where chords for this song may be: Christian chord and lyrics blogs, worship-team and church sites, chord PDFs, and the DESCRIPTION and pinned comment of the song's YouTube videos (church, singer and band channels often put the chords there).
+`}
 Rules:
 - Search the web for a page that has this song with chords. Run several searches: the title in the ORIGINAL script, the romanized title with other common spellings (for example Yesu, Yeshu, Jesu), and the title plus the word chords or the word for chords in that language. Also try YouTube descriptions, PDFs and church or worship-team sites. Chord sites in any language are fine. Prefer pages with chords written above the lyrics.
 - Accept a page when it is clearly the SAME song: the title or the opening lines match, allowing for spelling, script or romanization differences. If the page is a close match but you are not fully sure, still return it and say so in note. If nothing real was found, answer not found. NEVER invent or guess chords.
@@ -3691,7 +3702,7 @@ Rules:
 - Do not add commentary inside the sheet.
 
 Reply with ONLY a JSON object, no markdown fences, no other text:
-{"found": true or false, "key": "original key such as G or Am, or empty", "sourceUrl": "the page URL you used, or empty", "chords": "the full chord sheet text with \\n for line breaks, or empty", "note": "one short sentence, for example why nothing was found"}`;
+{"found": true or false, "key": "original key such as G or Am, or empty", "sourceUrl": "the page URL you used, or empty", "chords": "the full chord sheet text with \\n for line breaks, or empty", "chordsUsed": "only if you found just a list of the chords the song uses, for example G D Em A Am, else empty", "note": "one short sentence, for example why nothing was found"}`;
 }
 function _chordLines(t){
   return String(t||'').split('\n').filter(l=>{
@@ -3703,8 +3714,8 @@ function parseChordsReply(text){
   const j = geminiJson(text);
   if(!j) return { found:false, note:'Gemini answered in an unexpected way. Please try again.' };
   const chords = String(j.chords||'').replace(/\r/g,'').replace(/\s+$/,'');
-  if(!j.found || !chords.trim()) return { found:false, note: j.note||'' };
-  if(_chordLines(chords) < 2) return { found:false, note:'The result did not look like a chord sheet.' };
+  if(!j.found || !chords.trim()) return { found:false, note: j.note||'', chordsUsed:String(j.chordsUsed||'').trim(), key:String(j.key||''), sourceUrl:String(j.sourceUrl||'') };
+  if(_chordLines(chords) < 2) return { found:false, note:'The result did not look like a chord sheet.', chordsUsed:String(j.chordsUsed||'').trim(), key:String(j.key||''), sourceUrl:String(j.sourceUrl||'') };
   return { found:true, chords, key:String(j.key||''), sourceUrl:String(j.sourceUrl||''), note:String(j.note||'') };
 }
 

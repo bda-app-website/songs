@@ -999,6 +999,11 @@ html.inapp .list{padding-bottom:16px !important;}
 html.inapp .fab,html.inapp .scroll-top-btn{bottom:16px !important;}
 html.inapp #readBar{padding-bottom:8px !important;}
 @media (min-width:1000px){ html.inapp #inappTabs{display:none;} html.inapp #bottomBar{display:none !important;} }
+
+/* ---------- v32: presenter uses the full screen width, text scales and fits ---------- */
+.presenter:not(.idle-mode) .presenter-stage{padding:56px 3vw;}
+.presenter.thumbs-on:not(.idle-mode) .presenter-stage{padding-bottom:96px;}
+.presenter:not(.idle-mode) .presenter-page{max-width:none;width:100%;box-sizing:border-box;padding:0 6px;}
 </style>
 <script>if(/[?&]inapp=1(&|$)/.test(location.search))document.documentElement.classList.add('inapp');</script>
 </head>
@@ -4915,6 +4920,33 @@ $('miWelcome').onclick = ()=> closeThen(()=>openIdle(0));
   var bb = document.getElementById('bottomBar');
   new MutationObserver(sync).observe(bb, {subtree:true, attributes:true, attributeFilter:['class']});
   sync();
+})();
+
+/* ---------- v32: presenter text: scale to screen and fit the whole slide ---------- */
+(function(){
+  function screenScale(){
+    var s = Math.min(window.innerWidth/390, window.innerHeight/780);
+    return Math.max(1, Math.min(s, 2.2));
+  }
+  function fitPresenterText(){
+    var el = presenterPageText;
+    if(!el || presenterOverlay.classList.contains('idle-mode')) return;
+    var want = Math.round(presenterFontSize * screenScale());
+    el.style.fontSize = want + 'px';
+    if(el.scrollHeight <= el.clientHeight + 1) return;
+    var lo = 12, hi = want;
+    while(lo < hi){
+      var mid = Math.ceil((lo + hi) / 2);
+      el.style.fontSize = mid + 'px';
+      if(el.scrollHeight <= el.clientHeight + 1) lo = mid; else hi = mid - 1;
+    }
+    el.style.fontSize = lo + 'px';
+  }
+  var _orig = updatePresenterZoomPct;
+  updatePresenterZoomPct = function(){ _orig(); fitPresenterText(); };
+  window.addEventListener('resize', function(){ if(presenterOverlay.classList.contains('show')) fitPresenterText(); });
+  new MutationObserver(function(){ if(presenterOverlay.classList.contains('show')) fitPresenterText(); })
+    .observe(presenterOverlay, {attributes:true, attributeFilter:['class']});
 })();
 </script>
 </body>
